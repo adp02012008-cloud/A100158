@@ -467,14 +467,6 @@ export default function Modal({ student, onClose, onEdit }) {
                 <strong>{student.JOINED || student.Joined || "Active"}</strong>
               </div>
               <div className="modal-stat-card">
-                <span>Activity Points</span>
-                <strong>{(student.ACTIVITY || 0).toLocaleString()}</strong>
-              </div>
-              <div className="modal-stat-card">
-                <span>Reward Points</span>
-                <strong>{(student.REWARD || 0).toLocaleString()}</strong>
-              </div>
-              <div className="modal-stat-card">
                 <span>Cohort Average</span>
                 <strong>{Number(student.AVG_ACTIVITY || 0).toFixed(2)}</strong>
               </div>

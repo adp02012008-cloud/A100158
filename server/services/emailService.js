@@ -252,9 +252,9 @@ export async function sendEmail({ to, subject, html, text }) {
  * Sends a 7-day inactivity reminder email to a member.
  */
 export async function sendInactivityReminderEmail({ email, name, siteUrl }) {
-  const subject = "⚡ Friendly Reminder: Update your Course Progress & Points on Bug Slayers!";
+  const subject = "⚡ Friendly Reminder: Update your Course Progress on Bug Slayers!";
   const html = buildInactivityReminderTemplate({ name, siteUrl });
-  const text = `Hey ${name || "Member"},\n\nWe noticed you haven't logged into the Bug Slayers Portal over the last 7 days.\n\nPlease log in to update your course levels, activity points, and reward points: ${siteUrl || "https://a100158.onrender.com"}\n\n- Bug Slayers Team`;
+  const text = `Hey ${name || "Member"},\n\nWe noticed you haven't logged into the Bug Slayers Portal over the last 7 days.\n\nPlease log in to update your course levels and progress: ${siteUrl || "https://a100158.onrender.com"}\n\n- Bug Slayers Team`;
 
   return sendEmail({
     to: email,

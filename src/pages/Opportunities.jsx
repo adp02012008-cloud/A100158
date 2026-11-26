@@ -202,13 +202,7 @@ export default function Opportunities({ search: navbarSearch = "" }) {
       parsed.pskillEligibility = pskillMatch[1].trim();
     }
 
-    // 8. Reward Points
-    const pointsMatch = text.match(/Reward points?[:\s]+([^\n\r]+)/i) ||
-      text.match(/(\d+\s*(?:points|pts)[^\n\r]*)/i);
-    if (pointsMatch) {
-      parsed.rewardPoints = pointsMatch[1].trim();
-    }
-
+    // 8. Reward Points — removed
     // 9. Faculty Mentor & Contact
     const mentorMatch = text.match(/Faculty Mentor[:\s]+([^\n\r]+)/i);
     if (mentorMatch) parsed.facultyMentor = mentorMatch[1].trim();
@@ -747,18 +741,13 @@ export default function Opportunities({ search: navbarSearch = "" }) {
                     <span>{opp.organizer || "Independent"}</span>
                   </div>
 
-                  {/* Prize / Reward Banner */}
-                  {(opp.prizes || opp.rewardPoints) && (
+      {/* Prize / Reward Banner */}
+                  {opp.prizes && (
                     <div className="opp-prize-banner">
                       <div className="opp-prize-text">
                         <span>🏆</span>
                         <span>{opp.prizes ? opp.prizes.split("\n")[0] : "Certification & Awards"}</span>
                       </div>
-                      {opp.rewardPoints && (
-                        <span className="opp-reward-badge">
-                          ⭐ {opp.rewardPoints}
-                        </span>
-                      )}
                     </div>
                   )}
 
@@ -1265,28 +1254,6 @@ export default function Opportunities({ search: navbarSearch = "" }) {
 
                     <div className="opp-form-group">
                       <label className="opp-form-label">
-                        College Reward Points <span className="opp-form-optional-tag">(Optional)</span>
-                      </label>
-                      <input
-                        type="text"
-                        className="opp-form-input"
-                        placeholder="e.g. 500 Shortlist / 1000 Winner"
-                        value={formData.rewardPoints}
-                        onChange={(e) => setFormData({ ...formData, rewardPoints: e.target.value })}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Section 5: Mentors & Contact */}
-                <div className="opp-form-section">
-                  <div className="opp-form-section-title">
-                    <span>📞</span> Faculty Mentor & Coordinator Contact
-                  </div>
-
-                  <div className="opp-form-row">
-                    <div className="opp-form-group">
-                      <label className="opp-form-label">
                         Faculty Mentor <span className="opp-form-optional-tag">(Optional)</span>
                       </label>
                       <input
@@ -1490,33 +1457,26 @@ export default function Opportunities({ search: navbarSearch = "" }) {
                 );
               })()}
 
-              {/* Prizes & Points */}
-              {(detailsOpp.prizes || detailsOpp.rewardPoints) && (
+              {/* Prizes */}
+              {detailsOpp.prizes && (
                 <div style={{ marginBottom: 20 }}>
                   <h4 style={{ margin: "0 0 10px 0", color: "#fbbf24", fontSize: 13, textTransform: "uppercase" }}>
-                    💰 Prizes & Activity Points
+                    💰 Prizes
                   </h4>
-                  {detailsOpp.prizes && (
-                    <div
-                      style={{
-                        background: "rgba(245, 158, 11, 0.12)",
-                        border: "1px solid rgba(245, 158, 11, 0.25)",
-                        borderRadius: 10,
-                        padding: "12px 16px",
-                        fontSize: 13.5,
-                        color: "#fef3c7",
-                        whiteSpace: "pre-wrap",
-                        marginBottom: 10,
-                      }}
-                    >
-                      {detailsOpp.prizes}
-                    </div>
-                  )}
-                  {detailsOpp.rewardPoints && (
-                    <div style={{ fontSize: 13, color: "#cbd5e1" }}>
-                      ⭐ <strong>Reward Points:</strong> {detailsOpp.rewardPoints}
-                    </div>
-                  )}
+                  <div
+                    style={{
+                      background: "rgba(245, 158, 11, 0.12)",
+                      border: "1px solid rgba(245, 158, 11, 0.25)",
+                      borderRadius: 10,
+                      padding: "12px 16px",
+                      fontSize: 13.5,
+                      color: "#fef3c7",
+                      whiteSpace: "pre-wrap",
+                      marginBottom: 10,
+                    }}
+                  >
+                    {detailsOpp.prizes}
+                  </div>
                 </div>
               )}
 

@@ -962,14 +962,6 @@ export default function Profile() {
                     <label style={{ color: "#9ca3af", fontSize: "12px", display: "block", marginBottom: "4px" }}>Cluster Assignment</label>
                     <div style={{ fontWeight: "600", color: "#111827" }}>{profile?.clusterName || "Core"}</div>
                   </div>
-                  <div>
-                    <label style={{ color: "#9ca3af", fontSize: "12px", display: "block", marginBottom: "4px" }}>Activity Points</label>
-                    <div style={{ fontWeight: "800", color: "#ea580c", fontSize: "16px" }}>{profile?.activityPoints || 0} pts</div>
-                  </div>
-                  <div>
-                    <label style={{ color: "#9ca3af", fontSize: "12px", display: "block", marginBottom: "4px" }}>Reward Points</label>
-                    <div style={{ fontWeight: "800", color: "#f59e0b", fontSize: "16px" }}>{profile?.rewardPoints || profile?.rewardPts || 0} pts</div>
-                  </div>
                 </div>
               </div>
             </div>

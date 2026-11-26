@@ -1619,13 +1619,6 @@ export default function Courses({ search: initialSearch = "" }) {
                         {/* Right: Meta Details (Rewards, Pre Request, Assessment Type, Action Button) */}
                         <div className="college-meta-column">
                           <div className="college-meta-item">
-                            <span className="college-meta-label">With Rewards</span>
-                            <span className="college-meta-value highlight-gold">
-                              🪙 {lvl.rewardPoints || 100} Points
-                            </span>
-                          </div>
-
-                          <div className="college-meta-item">
                             <span className="college-meta-label">Pre Request</span>
                             <span className="college-meta-value">
                               {lvl.prerequisites || "None"}
@@ -2112,7 +2105,7 @@ export default function Courses({ search: initialSearch = "" }) {
                   <div>
                     <h3>Levels & Milestones ({formData.levels.length})</h3>
                     <p className="levels-builder-hint">
-                      Add, reorder (▲/▼), and correct topics and reward points for each milestone.
+                      Add, reorder (▲/▼), and correct topics for each milestone.
                     </p>
                   </div>
                   <button
@@ -2189,7 +2182,7 @@ export default function Courses({ search: initialSearch = "" }) {
                         />
                       </div>
                       <div className="form-group" style={{ flex: 1 }}>
-                        <label>Reward Points (RP)</label>
+                        <label>Level Points</label>
                         <input
                           type="number"
                           value={lvl.rewardPoints}

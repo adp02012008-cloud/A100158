@@ -291,24 +291,6 @@ export default function EditModal({ student, onClose, onSaved }) {
           />
         </div>
 
-        <div className="edit-section">
-          <h4 className="edit-section-title">Points</h4>
-          <div className="edit-grid">
-            <EditField
-              label="Activity Points"
-              type="number"
-              value={form["ACTIVITY POINT"]}
-              onChange={(v) => set("ACTIVITY POINT", v)}
-            />
-            <EditField
-              label="Reward Points"
-              type="number"
-              value={form["REWARD POINT"]}
-              onChange={(v) => set("REWARD POINT", v)}
-            />
-          </div>
-        </div>
-
 
         <div className="edit-actions">
           {isAdmin && (

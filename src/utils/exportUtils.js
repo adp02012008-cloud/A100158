@@ -13,8 +13,6 @@ export const exportToExcel = async (data) => {
       "Enrolment No": s["ENROLMENT NUMBER"] || "",
       Position: s.POSITION || "",
       Cluster: s.CLUSTER || "",
-      "Activity Points": s.ACTIVITY || 0,
-      "Reward Points": s.REWARD || 0,
       Courses: s.COURSE_COUNT || 0,
     }));
 
@@ -44,14 +42,12 @@ export const exportToPDF = async (data) => {
     doc.text("Bug Slayers Dashboard Report", 14, 15);
 
     autoTable(doc, {
-      head: [["#", "Name", "Position", "Cluster", "Activity", "Reward", "Courses"]],
+      head: [["#", "Name", "Position", "Cluster", "Courses"]],
       body: data.map((s, i) => [
         i + 1,
         s.Name || "",
         s.POSITION || "",
         s.CLUSTER || "",
-        s.ACTIVITY || 0,
-        s.REWARD || 0,
         s.COURSE_COUNT || 0,
       ]),
       startY: 25,

@@ -348,8 +348,8 @@ export default function Dashboard({ search, setPage }) {
       </div>
 
       <div className="stats">
-        <div className="stat-box"><h3>Total Activity</h3><p>{total}</p></div>
-        <div className="stat-box"><h3>Average Activity</h3><p>{avgActivity.toFixed(2)}</p></div>
+        <div className="stat-box"><h3>Total Course Points</h3><p>{total}</p></div>
+        <div className="stat-box"><h3>Average Course Points</h3><p>{avgActivity.toFixed(2)}</p></div>
         <div className="stat-box"><h3>Below Average</h3><p>{belowAverageCount}</p></div>
         <div className="stat-box"><h3>Top Performers</h3><p>{topPerformersCount}</p></div>
       </div>

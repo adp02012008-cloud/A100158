@@ -10,8 +10,6 @@ function processLeaderboardUsers(res) {
     .map((s) => ({
       ...s,
       Name: (s.Name || s.name || "").trim(),
-      ACTIVITY: Number(s["ACTIVITY POINT"] ?? s.activityPoints ?? 0),
-      REWARD: Number(s["REWARD POINT"] ?? s.rewardPoints ?? 0),
       POSITION: (s.POSITION || s.position || "").trim(),
     }));
 }
@@ -20,8 +18,6 @@ export default function Leaderboard({ search }) {
   const cached = getCachedApi("/users/dashboard");
   const [students, setStudents] = useState(() => (cached?.users ? processLeaderboardUsers(cached) : []));
   const [loading, setLoading] = useState(() => !cached?.users);
-  const [filter, setFilter] = useState("activity");
-  const [open, setOpen] = useState(false);
   const [rankChanges, setRankChanges] = useState({});
   const previousRanksRef = useRef({});
 
@@ -43,8 +39,8 @@ export default function Leaderboard({ search }) {
   );
 
   const sorted = useMemo(() =>
-    [...filtered].sort((a, b) => filter === "activity" ? b.ACTIVITY - a.ACTIVITY : b.REWARD - a.REWARD),
-    [filtered, filter]
+    [...filtered].sort((a, b) => (a.Name || "").localeCompare(b.Name || "")),
+    [filtered]
   );
 
   useEffect(() => {
@@ -75,28 +71,15 @@ export default function Leaderboard({ search }) {
         <div>
           <h1 className="leader-title">Leaderboard</h1>
           <p className="leader-subtitle">
-            Top performers by {filter === "activity" ? "activity" : "reward"} points
+            Team members ranked alphabetically
           </p>
-        </div>
-
-        <div className="custom-dropdown">
-          <div className="dropdown-selected" onClick={() => setOpen(!open)}>
-            {filter === "activity" ? "Activity Points" : "Reward Points"}
-            <span className="arrow">{open ? "▲" : "▼"}</span>
-          </div>
-          {open && (
-            <div className="dropdown-menu">
-              <div onClick={() => { setFilter("activity"); setOpen(false); }}>Activity Points</div>
-              <div onClick={() => { setFilter("reward"); setOpen(false); }}>Reward Points</div>
-            </div>
-          )}
         </div>
       </div>
 
       {loading ? (
         <UnifiedLoader
           title="Loading Leaderboard Rankings…"
-          subtitle="Calculating activity and reward points performance data"
+          subtitle="Fetching team member data"
           minHeight="320px"
         />
       ) : (
@@ -122,10 +105,6 @@ export default function Leaderboard({ search }) {
                   <h2>{s.Name}</h2>
                   {s.POSITION && <p className="top-position">{s.POSITION}</p>}
                   <div className="rank-change-chip">{getMovement(s.Name)} positions</div>
-                  <div className="top-points-box">
-                    <div><span>Activity</span><strong>{s.ACTIVITY}</strong></div>
-                    <div><span>Reward</span><strong>{s.REWARD}</strong></div>
-                  </div>
                 </div>
               ))}
             </div>
@@ -150,10 +129,6 @@ export default function Leaderboard({ search }) {
                       <div className="rank-change-text">{getMovement(s.Name)} positions</div>
                     </div>
                   </div>
-                  <div className="leader-row-right">
-                    <div className="leader-pill"><span>Activity</span><b>{s.ACTIVITY}</b></div>
-                    <div className="leader-pill"><span>Reward</span><b>{s.REWARD}</b></div>
-                  </div>
                 </div>
               ))}
             </div>
@@ -169,3 +144,4 @@ export default function Leaderboard({ search }) {
     </div>
   );
 }
+

@@ -364,7 +364,7 @@ export default function AddCourseModal({ onClose, onCreated }) {
                   </div>
 
                   <div style={{ flex: 1 }}>
-                    <label className="edit-label" style={{ fontSize: "11px" }}>Reward Points</label>
+                    <label className="edit-label" style={{ fontSize: "11px" }}>Level Points</label>
                     <input
                       className="edit-input"
                       type="number"
