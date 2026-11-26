@@ -233,9 +233,9 @@ function MemberSelectionSelector({ value = "", onChange, readOnly }) {
   };
 
   return (
-    <div style={{ background: "rgba(15, 23, 42, 0.7)", border: "1px solid rgba(167, 139, 250, 0.25)", borderRadius: "16px", padding: "18px", marginTop: "6px" }}>
+    <div style={{ background: "#fdfbf7", border: "1px solid #ede7dd", borderRadius: "16px", padding: "18px", marginTop: "6px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px", flexWrap: "wrap", gap: "8px" }}>
-        <span style={{ fontSize: "13px", fontWeight: "700", color: "#a78bfa" }}>
+        <span style={{ fontSize: "13px", fontWeight: "700", color: "#4f46e5" }}>
           Assign to Members / Group Squad ({selectedCount} selected)
         </span>
         {!readOnly && (
@@ -243,14 +243,14 @@ function MemberSelectionSelector({ value = "", onChange, readOnly }) {
             <button
               type="button"
               onClick={handleSelectAll}
-              style={{ fontSize: "11px", background: "rgba(99, 102, 241, 0.2)", border: "1px solid rgba(99, 102, 241, 0.4)", color: "#818cf8", padding: "4px 12px", borderRadius: "12px", cursor: "pointer", fontWeight: "700" }}
+              style={{ fontSize: "11px", background: "#eef2ff", border: "1px solid #c7d2fe", color: "#4f46e5", padding: "4px 12px", borderRadius: "12px", cursor: "pointer", fontWeight: "700" }}
             >
               ✓ Select All
             </button>
             <button
               type="button"
               onClick={handleClearAll}
-              style={{ fontSize: "11px", background: "rgba(239, 68, 68, 0.2)", border: "1px solid rgba(239, 68, 68, 0.4)", color: "#f87171", padding: "4px 12px", borderRadius: "12px", cursor: "pointer", fontWeight: "700" }}
+              style={{ fontSize: "11px", background: "#fef2f2", border: "1px solid #fecaca", color: "#dc2626", padding: "4px 12px", borderRadius: "12px", cursor: "pointer", fontWeight: "700" }}
             >
               ✕ Clear
             </button>
@@ -259,7 +259,7 @@ function MemberSelectionSelector({ value = "", onChange, readOnly }) {
       </div>
 
       {loadingMembers ? (
-        <div style={{ fontSize: "13px", color: "#94a3b8", padding: "8px 0" }}>Loading group members…</div>
+        <div style={{ fontSize: "13px", color: "#6b7280", padding: "8px 0" }}>Loading group members…</div>
       ) : (
         <div className="member-select-grid">
           {activeUsersList.map((user) => {
@@ -293,8 +293,8 @@ function MemberSelectionSelector({ value = "", onChange, readOnly }) {
           <label
             className={`member-select-card ${showOther || externalTokens.length > 0 ? "selected" : ""}`}
             style={{
-              borderColor: showOther || externalTokens.length > 0 ? "#a855f7" : "rgba(168, 85, 247, 0.35)",
-              background: showOther || externalTokens.length > 0 ? "rgba(168, 85, 247, 0.2)" : "rgba(30, 41, 59, 0.6)",
+              borderColor: showOther || externalTokens.length > 0 ? "#a855f7" : "#e9d5ff",
+              background: showOther || externalTokens.length > 0 ? "#faf5ff" : "#ffffff",
             }}
             onClick={(e) => {
               e.preventDefault();
@@ -308,7 +308,7 @@ function MemberSelectionSelector({ value = "", onChange, readOnly }) {
               style={{ accentColor: "#a855f7" }}
             />
             <div className="member-select-info">
-              <strong style={{ color: showOther || externalTokens.length > 0 ? "#c084fc" : "#a78bfa" }}>
+              <strong style={{ color: showOther || externalTokens.length > 0 ? "#7e22ce" : "#6b21a8" }}>
                 + Others (Non-Group Member)
               </strong>
               <small>Type external member names</small>
@@ -319,8 +319,8 @@ function MemberSelectionSelector({ value = "", onChange, readOnly }) {
 
       {/* EXTERNAL MEMBER TEXTINPUT IF OTHER IS CHECKED */}
       {(showOther || externalTokens.length > 0) && (
-        <div style={{ marginTop: "14px", paddingTop: "14px", borderTop: "1px dashed rgba(168, 85, 247, 0.35)" }}>
-          <label style={{ fontSize: "12px", color: "#c084fc", fontWeight: "700", display: "block", marginBottom: "6px" }}>
+        <div style={{ marginTop: "14px", paddingTop: "14px", borderTop: "1px dashed #d8b4fe" }}>
+          <label style={{ fontSize: "12px", color: "#7e22ce", fontWeight: "700", display: "block", marginBottom: "6px" }}>
             Type External / Non-Group Member Names (separated by commas)
           </label>
           <input
@@ -332,10 +332,10 @@ function MemberSelectionSelector({ value = "", onChange, readOnly }) {
             style={{
               width: "100%",
               padding: "10px 14px",
-              background: "rgba(15, 23, 42, 0.9)",
-              border: "1px solid rgba(168, 85, 247, 0.4)",
+              background: "#ffffff",
+              border: "1px solid #d8b4fe",
               borderRadius: "10px",
-              color: "#f8fafc",
+              color: "#111827",
               fontSize: "13px",
               outline: "none",
             }}
@@ -686,7 +686,7 @@ function ImageOrUrlInput({ field, value, onChange, readOnly }) {
     : value && String(value).match(/\.(png|jpg|jpeg|gif|webp)|uc\?export=view/i);
 
   return (
-    <div style={{ background: "rgba(15, 23, 42, 0.6)", border: "1px solid rgba(167, 139, 250, 0.25)", borderRadius: "14px", padding: "14px", marginTop: "4px" }}>
+    <div style={{ background: "#fdfbf7", border: "1px solid #ede7dd", borderRadius: "14px", padding: "14px", marginTop: "4px" }}>
       <div style={{ display: "flex", gap: "8px", marginBottom: "12px" }}>
         <button
           type="button"
@@ -698,9 +698,9 @@ function ImageOrUrlInput({ field, value, onChange, readOnly }) {
             fontSize: "12px",
             fontWeight: "700",
             cursor: "pointer",
-            border: mode === "upload" ? "1px solid #3b82f6" : "1px solid rgba(255,255,255,0.12)",
-            background: mode === "upload" ? "rgba(59, 130, 246, 0.25)" : "rgba(30, 41, 59, 0.6)",
-            color: mode === "upload" ? "#60a5fa" : "#94a3b8",
+            border: mode === "upload" ? "1px solid #ea580c" : "1px solid #ede7dd",
+            background: mode === "upload" ? "#fff7ed" : "#ffffff",
+            color: mode === "upload" ? "#ea580c" : "#4b5563",
             transition: "all 0.2s ease",
           }}
         >
@@ -716,9 +716,9 @@ function ImageOrUrlInput({ field, value, onChange, readOnly }) {
             fontSize: "12px",
             fontWeight: "700",
             cursor: "pointer",
-            border: mode === "url" ? "1px solid #3b82f6" : "1px solid rgba(255,255,255,0.12)",
-            background: mode === "url" ? "rgba(59, 130, 246, 0.25)" : "rgba(30, 41, 59, 0.6)",
-            color: mode === "url" ? "#60a5fa" : "#94a3b8",
+            border: mode === "url" ? "1px solid #ea580c" : "1px solid #ede7dd",
+            background: mode === "url" ? "#fff7ed" : "#ffffff",
+            color: mode === "url" ? "#ea580c" : "#4b5563",
             transition: "all 0.2s ease",
           }}
         >
@@ -735,9 +735,9 @@ function ImageOrUrlInput({ field, value, onChange, readOnly }) {
               alignItems: "center",
               justifyContent: "center",
               padding: "18px 14px",
-              border: "2px dashed rgba(167, 139, 250, 0.35)",
+              border: "2px dashed #d6cfc2",
               borderRadius: "12px",
-              background: "rgba(30, 41, 59, 0.4)",
+              background: "#ffffff",
               cursor: readOnly ? "default" : "pointer",
               transition: "all 0.2s ease",
               textAlign: "center",
@@ -751,10 +751,10 @@ function ImageOrUrlInput({ field, value, onChange, readOnly }) {
               style={{ display: "none" }}
             />
             <span style={{ fontSize: "26px", marginBottom: "6px" }}>📸</span>
-            <span style={{ fontSize: "13px", fontWeight: "700", color: "#f8fafc" }}>
+            <span style={{ fontSize: "13px", fontWeight: "700", color: "#111827" }}>
               {uploading ? "Converting photo to URL…" : "Click to select a photo / file from your device"}
             </span>
-            <small style={{ fontSize: "11px", color: "#94a3b8", marginTop: "4px" }}>
+            <small style={{ fontSize: "11px", color: "#6b7280", marginTop: "4px" }}>
               Supports PNG, JPG, JPEG, WEBP, GIF, PDF
             </small>
           </label>
@@ -770,10 +770,10 @@ function ImageOrUrlInput({ field, value, onChange, readOnly }) {
           style={{
             width: "100%",
             padding: "10px 14px",
-            background: "rgba(15, 23, 42, 0.9)",
-            border: "1px solid rgba(167, 139, 250, 0.3)",
+            background: "#ffffff",
+            border: "1px solid #ede7dd",
             borderRadius: "10px",
-            color: "#f8fafc",
+            color: "#111827",
             fontSize: "13px",
             outline: "none",
           }}
@@ -1701,9 +1701,9 @@ export default function TeamCollectionPage({ config, search = "" }) {
                     marginBottom: "20px",
                     maxHeight: "380px",
                     objectFit: "contain",
-                    background: "#020617",
+                    background: "#f7f3ea",
                     width: "100%",
-                    border: "1px solid rgba(255, 255, 255, 0.1)",
+                    border: "1px solid #ede7dd",
                   }}
                 />
               )}

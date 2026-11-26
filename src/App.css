@@ -4030,10 +4030,10 @@ h1, h2, h3, h4, h5, h6 {
   right: 0;
   width: 340px;
   max-width: calc(100vw - 24px);
-  background: #161622;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #ffffff;
+  border: 1px solid #ede7dd;
   border-radius: 16px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 16px 40px rgba(17, 24, 39, 0.14);
   z-index: 1500;
   overflow: hidden;
   box-sizing: border-box;
@@ -4041,8 +4041,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .notif-header {
   padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #fdfbf7;
+  border-bottom: 1px solid #ede7dd;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -4052,7 +4052,7 @@ h1, h2, h3, h4, h5, h6 {
 .notif-header h4 {
   margin: 0;
   font-size: 0.95rem;
-  color: #ffffff;
+  color: #111827;
   font-weight: 700;
   letter-spacing: -0.2px;
 }
@@ -4061,50 +4061,50 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.75rem;
   padding: 3px 10px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
+  border: 1px solid #ede7dd;
+  background: #ffffff;
+  color: #374151;
   cursor: pointer;
   transition: all 0.15s ease;
   white-space: nowrap;
 }
 
 .notif-mark-read-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: #f7f3ea;
+  color: #111827;
 }
 
 .notif-tabs-bar {
   display: flex;
   gap: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid #ede7dd;
   padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: #fdfbf7;
 }
 
 .notif-tab-pill {
   font-size: 0.75rem;
   padding: 4px 10px;
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid #ede7dd;
   background: transparent;
-  color: #94a3b8;
+  color: #6b7280;
   cursor: pointer;
   transition: all 0.15s ease;
   white-space: nowrap;
 }
 
 .notif-tab-pill:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #f1f5f9;
+  background: #f7f3ea;
+  color: #111827;
 }
 
 .notif-tab-pill.active {
-  background: #3b82f6;
+  background: #ea580c;
   color: #ffffff;
-  border-color: #3b82f6;
+  border-color: #ea580c;
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.35);
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25);
 }
 
 .notif-list {
@@ -4116,23 +4116,23 @@ h1, h2, h3, h4, h5, h6 {
   padding: 28px 20px;
   text-align: center;
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: #6b7280;
 }
 
 .notif-item {
   padding: 12px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid #f3f0e8;
   cursor: pointer;
   transition: background 0.15s ease;
 }
 
 .notif-item:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: #fdfbf7;
 }
 
 .notif-item.unread {
-  background: rgba(59, 130, 246, 0.1);
-  border-left: 3px solid #3b82f6;
+  background: #fff7ed;
+  border-left: 3px solid #ea580c;
 }
 
 .notif-item-flex {
@@ -4149,8 +4149,8 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #f7f3ea;
+  border: 1px solid #ede7dd;
   flex-shrink: 0;
 }
 
@@ -4162,14 +4162,14 @@ h1, h2, h3, h4, h5, h6 {
 .notif-item-title {
   font-size: 0.86rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: #111827;
   word-break: break-word;
   overflow-wrap: anywhere;
 }
 
 .notif-item-msg {
   font-size: 0.8rem;
-  color: #cbd5e1;
+  color: #4b5563;
   margin-top: 2px;
   line-height: 1.45;
   word-break: break-word;

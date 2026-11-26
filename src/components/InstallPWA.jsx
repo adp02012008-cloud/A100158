@@ -93,16 +93,16 @@ const styles = {
     maxWidth: "480px",
     margin: "0 auto",
     zIndex: 9999,
-    backgroundColor: "#161b22",
-    border: "1px solid #30363d",
+    backgroundColor: "#ffffff",
+    border: "1px solid #ede7dd",
     borderRadius: "12px",
     padding: "12px 16px",
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
     gap: "12px",
-    boxShadow: "0 8px 24px rgba(0, 0, 0, 0.4)",
-    color: "#f0f6fc",
+    boxShadow: "0 12px 32px rgba(17, 24, 39, 0.14)",
+    color: "#111827",
     fontFamily: "Inter, sans-serif"
   },
   textContainer: {
@@ -120,7 +120,7 @@ const styles = {
   },
   subtitle: {
     fontSize: "12px",
-    color: "#8b949e",
+    color: "#6b7280",
     marginTop: "2px"
   },
   btnGroup: {
@@ -129,7 +129,7 @@ const styles = {
     gap: "8px"
   },
   installBtn: {
-    backgroundColor: "#007aff",
+    backgroundColor: "#ea580c",
     color: "#ffffff",
     border: "none",
     borderRadius: "8px",
