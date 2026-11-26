@@ -265,11 +265,6 @@ export default function Dashboard({ search, setPage }) {
     });
   }, [students, search, clusterFilter]);
 
-  const total = students.reduce((sum, s) => sum + s.ACTIVITY, 0);
-  const avgActivity = students.length > 0 ? total / students.length : 0;
-  const belowAverageCount = students.filter((s) => s.ACTIVITY < avgActivity).length;
-  const topPerformersCount = students.filter((s) => s.ACTIVITY > avgActivity + 5).length;
-
   const isAdminView = auth.role === "admin" && auth.viewMode === "admin";
 
   if (!dataLoaded) {
@@ -347,13 +342,6 @@ export default function Dashboard({ search, setPage }) {
         </div>
       </div>
 
-      <div className="stats">
-        <div className="stat-box"><h3>Total Course Points</h3><p>{total}</p></div>
-        <div className="stat-box"><h3>Average Course Points</h3><p>{avgActivity.toFixed(2)}</p></div>
-        <div className="stat-box"><h3>Below Average</h3><p>{belowAverageCount}</p></div>
-        <div className="stat-box"><h3>Top Performers</h3><p>{topPerformersCount}</p></div>
-      </div>
-
       <div className="analytics-grid">
         <div className="analytics-card" style={{ gridColumn: "1 / -1" }}>
           <h3>Cluster Distribution</h3>
@@ -374,10 +362,8 @@ export default function Dashboard({ search, setPage }) {
             <StudentCard
               key={i}
               student={s}
-              avgActivity={avgActivity}
               onClick={setSelected}
               onEdit={setEditing}
-              onRoleChanged={loadData}
             />
           ))}
         </div>

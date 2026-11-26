@@ -346,7 +346,7 @@ export default function AddCourseModal({ onClose, onCreated }) {
             </div>
 
             <p style={{ fontSize: "12px", color: "#6b7280", margin: "0 0 12px 0" }}>
-              Configure custom level names (e.g. LEVEL-0, LEVEL-1, Level 0, Beginner, Master) and their point rewards.
+              Configure custom level names (e.g. LEVEL-0, LEVEL-1, Level 0, Beginner, Master) and their level points.
             </p>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>

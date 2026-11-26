@@ -3,13 +3,6 @@ import { isSuperAdminEmail, extractStudentEmails } from "../utils/roles";
 import { auth as firebaseAuth } from "../firebase";
 import UserAvatar from "./UserAvatar";
 
-function getStatus(activity, avgActivity) {
-  const diff = activity - avgActivity;
-  if (diff > 5)            return { text: "Top Performer",    className: "status-good",    icon: "🟢" };
-  if (Math.abs(diff) <= 5) return { text: "Average",          className: "status-average", icon: "🟡" };
-  return                          { text: "Needs Improvement", className: "status-low",     icon: "🔴" };
-}
-
 function LinkedInIcon() {
   return (
     <svg className="social-icon linkedin-icon" viewBox="0 0 24 24" width="18" height="18" fill="#0077b5" xmlns="http://www.w3.org/2000/svg" aria-label="LinkedIn">
@@ -27,7 +20,7 @@ function GitHubIcon() {
   );
 }
 
-export default function StudentCard({ student, onClick, onEdit, onRoleChanged, avgActivity, targetActivity = 0 }) {
+export default function StudentCard({ student, onClick, onEdit }) {
   const { auth, currentUser } = useAuth();
 
   if (student && (isSuperAdminEmail(student.email) || isSuperAdminEmail(student.emailId))) {
@@ -45,10 +38,6 @@ export default function StudentCard({ student, onClick, onEdit, onRoleChanged, a
     ...(Array.isArray(student.primaryInterests) ? student.primaryInterests : []),
   ].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
 
-  const status     = getStatus(student.ACTIVITY, avgActivity);
-  const progress   = Math.min(100, targetActivity > 0 ? (student.ACTIVITY / targetActivity) * 100 : 0);
-  const remaining  = Math.max(0, targetActivity - student.ACTIVITY);
-  const difference = Math.abs((student.ACTIVITY || 0) - (avgActivity || 0)).toFixed(1);
   const cleanAuthEmail = (auth?.email || "").toLowerCase().trim();
   const fbEmail = (firebaseAuth?.currentUser?.email || "").toLowerCase().trim();
 
@@ -157,34 +146,6 @@ export default function StudentCard({ student, onClick, onEdit, onRoleChanged, a
 
         <p className="id">{student["ENROLMENT NUMBER"]}</p>
         <p className="joined">Joined: {student.JOINED}</p>
-
-        <div className={`status-tag ${status.className}`}>
-          {status.icon} {status.text}
-        </div>
-
-        <div className="mini-stats">
-          <div className="mini-stat"><span>Activity</span><strong>{student.ACTIVITY}</strong></div>
-          <div className="mini-stat"><span>Reward</span><strong>{student.REWARD}</strong></div>
-        </div>
-
-        {targetActivity > 0 && (
-          <div className="progress-block">
-            <div className="progress-head">
-              <span>Activity Progress</span>
-              <span>{student.ACTIVITY} / {targetActivity}</span>
-            </div>
-            <div className="progress-track">
-              <div className="progress-fill" style={{ width: `${progress}%` }} />
-            </div>
-            <div className="progress-foot"><span>Remaining: {remaining}</span></div>
-          </div>
-        )}
-
-        {student.ACTIVITY < avgActivity  && <p className="low">↓ {difference} below avg</p>}
-        {student.ACTIVITY > avgActivity  && <p className="high">↑ {difference} above avg</p>}
-        {Math.abs(student.ACTIVITY - avgActivity) < 0.01 && <p className="equal">= At average</p>}
-
-
 
         <div className="skill-preview">
           {skills.map((x, i) => <span key={i}>{x}</span>)}

@@ -1399,7 +1399,7 @@ export default function Courses({ search: initialSearch = "" }) {
     return (
       <UnifiedLoader
         title="Loading Courses Portal…"
-        subtitle="Retrieving multi-level curriculum, student progress & rewards"
+        subtitle="Retrieving multi-level curriculum & student progress"
         minHeight="450px"
       />
     );
@@ -1985,7 +1985,7 @@ export default function Courses({ search: initialSearch = "" }) {
                 <p className="course-form-subtitle">
                   {editCourse
                     ? `Correct title, category, description, prerequisites, and milestone levels for "${editCourse.name}".`
-                    : "Configure a comprehensive curriculum with multi-level rewards, topics, and assessment paths."}
+                    : "Configure a comprehensive curriculum with multi-level milestones, topics, and assessment paths."}
                 </p>
               </div>
               <div className="course-form-header-actions">

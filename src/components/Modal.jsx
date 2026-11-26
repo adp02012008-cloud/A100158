@@ -6,13 +6,6 @@ import { auth as firebaseAuth } from "../firebase";
 import UserAvatar from "./UserAvatar";
 import "./Modal.css";
 
-function getStatus(activity, avgActivity) {
-  const diff = activity - avgActivity;
-  if (diff > 5)            return { text: "Top Performer",    className: "status-good",    icon: "🟢" };
-  if (Math.abs(diff) <= 5) return { text: "Average",          className: "status-average", icon: "🟡" };
-  return                          { text: "Needs Improvement", className: "status-low",     icon: "🔴" };
-}
-
 function getCourseKey(name = "") {
   return name
     .toLowerCase()
@@ -328,14 +321,6 @@ export default function Modal({ student, onClose, onEdit }) {
     student.Spec1, student.Spec2,
   ].filter(Boolean);
 
-  const status         = getStatus(student.ACTIVITY, student.AVG_ACTIVITY);
-  const isBelowAverage = student.ACTIVITY < student.AVG_ACTIVITY;
-  const isAboveAverage = student.ACTIVITY > student.AVG_ACTIVITY;
-
-  const modeLabel =
-    priorityMode === "best"    ? "⭐ BEST OPTION"    :
-    priorityMode === "fastest" ? "⚡ FASTEST OPTION" : "💡 EASY OPTION";
-
   const copyId = () => {
     const id = student["ENROLMENT NUMBER"] || student["REGISTER NUMBER"] || student.enrolmentNumber || student.registerNumber || "";
     if (id) {
@@ -381,10 +366,6 @@ export default function Modal({ student, onClose, onEdit }) {
           </div>
 
           <div className="modal-header-status" style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-            <span className={`status-pill ${status.className}`}>
-              <span className="status-dot" />
-              <span>{status.text}</span>
-            </span>
             {canEdit && onEdit && (
               <button
                 type="button"
@@ -430,13 +411,6 @@ export default function Modal({ student, onClose, onEdit }) {
           >
             Courses {userCourses.length > 0 && `(${userCourses.length})`}
           </button>
-          <button
-            type="button"
-            className={`modal-tab ${tab === "suggestions" ? "active" : ""}`}
-            onClick={() => setTab("suggestions")}
-          >
-            Suggestions
-          </button>
         </div>
 
         {/* ── DETAILS ─────────────────────────────────────────── */}
@@ -467,8 +441,8 @@ export default function Modal({ student, onClose, onEdit }) {
                 <strong>{student.JOINED || student.Joined || "Active"}</strong>
               </div>
               <div className="modal-stat-card">
-                <span>Cohort Average</span>
-                <strong>{Number(student.AVG_ACTIVITY || 0).toFixed(2)}</strong>
+                <span>Courses</span>
+                <strong>{userCourses.length || student.COURSE_COUNT || 0}</strong>
               </div>
             </div>
 
@@ -549,81 +523,6 @@ export default function Modal({ student, onClose, onEdit }) {
               <p style={{ opacity: 0.6 }}>No courses enrolled yet.</p>
             )}
           </div>
-        )}
-
-        {/* ── SUGGESTIONS ─────────────────────────────────────── */}
-        {tab === "suggestions" && (
-          <>
-            <div className="suggestion-topbar">
-              <h3>Suggestions</h3>
-              <select className="priority-select" value={priorityMode}
-                onChange={(e) => setPriorityMode(e.target.value)}>
-                <option value="best">Best Option</option>
-                <option value="fastest">Fastest Option</option>
-                <option value="easy">Easy Option</option>
-              </select>
-            </div>
-
-            {isAboveAverage && (
-              <div className="suggestion-summary good-summary">
-                This student is already <b>{(student.ACTIVITY - student.AVG_ACTIVITY).toFixed(1)}</b> points above average.
-              </div>
-            )}
-
-            {!isAboveAverage && !isBelowAverage && (
-              <div className="suggestion-summary equal-summary">
-                This student is exactly at the average activity level.
-              </div>
-            )}
-
-            {isBelowAverage && (
-              <>
-                <div className="suggestion-summary">
-                  Needs <b>{student.GAP_TO_AVG}</b> more points to reach average.
-                </div>
-
-                {sortedCombos?.length > 0 ? (
-                  <>
-                    <h4 className="other-title">Recommended patterns</h4>
-                    {sortedCombos.map((combo, ci) => (
-                      <div key={ci} className="suggestion-card">
-                        {ci === 0 && <div className="priority-badge">{modeLabel}</div>}
-                        <div className="suggestion-course">Option {ci + 1}</div>
-                        {combo.courses.map((item, i) => (
-                          <div key={i} className="suggestion-line">
-                            {item.courseName} → <b>{item.nextLevel}</b> (+{item.points})
-                            {item.source === "next-level" ? <span> — next level</span> : <span> — new course</span>}
-                          </div>
-                        ))}
-                        <div className="suggestion-points">Total: {combo.total} points</div>
-                        <div className="suggestion-line">
-                          {combo.total >= student.GAP_TO_AVG
-                            ? <>Extra above target: <b>{combo.total - student.GAP_TO_AVG}</b></>
-                            : <>Still need: <b>{student.GAP_TO_AVG - combo.total}</b></>}
-                        </div>
-                      </div>
-                    ))}
-
-                    {(student.ALL_SUGGESTIONS || []).length > 0 && (
-                      <>
-                        <h4 className="other-title">Available options</h4>
-                        {student.ALL_SUGGESTIONS.map((item, i) => (
-                          <div key={i} className="course">
-                            {item.courseName} → {item.nextLevel} (+{item.points})
-                            {item.source === "next-level" ? " — next level" : " — new course"}
-                          </div>
-                        ))}
-                      </>
-                    )}
-                  </>
-                ) : (
-                  <div className="suggestion-summary warning-summary">
-                    No suitable course combinations found for this student.
-                  </div>
-                )}
-              </>
-            )}
-          </>
         )}
       </div>
     </div>,
