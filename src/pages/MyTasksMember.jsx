@@ -475,13 +475,13 @@ export default function MyTasksMember({ search = "" }) {
                   </div>
 
                   {submitForAll && (
-                    <div style={{ marginTop: "10px", background: "#1e293b", padding: "10px", borderRadius: "6px" }}>
-                      <small style={{ color: "#4ade80", fontWeight: 600, display: "block" }}>
+                    <div style={{ marginTop: "10px", background: "#f0fdf4", border: "1px solid #bbf7d0", padding: "10px", borderRadius: "8px" }}>
+                      <small style={{ color: "#15803d", fontWeight: 600, display: "block" }}>
                         ✓ This submission will cover all active assignees for this task:
                       </small>
                       <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginTop: "6px" }}>
                         {(activeTask.assignedEmails || []).map((email) => (
-                          <span key={email} style={{ background: "#334155", color: "#f8fafc", padding: "2px 8px", borderRadius: "4px", fontSize: "0.8rem" }}>
+                          <span key={email} style={{ background: "#dcfce7", color: "#166534", padding: "2px 8px", borderRadius: "4px", fontSize: "0.8rem" }}>
                             ✓ {email}
                           </span>
                         ))}

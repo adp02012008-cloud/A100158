@@ -1736,8 +1736,8 @@ export default function TeamCollectionPage({ config, search = "" }) {
                     className="team-detail-row"
                     key={fieldName}
                     style={{
-                      background: "rgba(15, 23, 42, 0.6)",
-                      border: "1px solid rgba(255, 255, 255, 0.08)",
+                      background: "#fdfbf7",
+                      border: "1px solid #ede7dd",
                       borderRadius: "12px",
                       padding: "12px 16px",
                       display: "flex",
@@ -1747,7 +1747,7 @@ export default function TeamCollectionPage({ config, search = "" }) {
                       flexWrap: "wrap",
                     }}
                   >
-                    <span style={{ color: "#94a3b8", fontSize: "13px", fontWeight: "600", minWidth: "120px" }}>
+                    <span style={{ color: "#6b7280", fontSize: "13px", fontWeight: "600", minWidth: "120px" }}>
                       {labelFromName(fieldName)}
                     </span>
                     {isUrl ? (
@@ -1755,20 +1755,20 @@ export default function TeamCollectionPage({ config, search = "" }) {
                         href={value.startsWith("http") ? value : `https://${value}`}
                         target="_blank"
                         rel="noreferrer"
-                        style={{ color: "#38bdf8", fontWeight: "700", fontSize: "13px", textDecoration: "none" }}
+                        style={{ color: "#ea580c", fontWeight: "700", fontSize: "13px", textDecoration: "none" }}
                       >
                         Open Link ↗
                       </a>
                     ) : fieldName === "MEMBERS" ? (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", justifyContent: "flex-end" }}>
                         {String(value).split(",").map((m, i) => (
-                          <span key={i} style={{ background: "rgba(16, 185, 129, 0.2)", border: "1px solid rgba(52, 211, 153, 0.4)", color: "#34d399", fontSize: "12px", fontWeight: "700", padding: "3px 10px", borderRadius: "14px" }}>
+                          <span key={i} style={{ background: "#ecfdf5", border: "1px solid #a7f3d0", color: "#059669", fontSize: "12px", fontWeight: "700", padding: "3px 10px", borderRadius: "14px" }}>
                             👤 {m.trim()}
                           </span>
                         ))}
                       </div>
                     ) : (
-                      <strong style={{ color: "#f8fafc", fontSize: "13.5px", fontWeight: "700", textAlign: "right" }}>
+                      <strong style={{ color: "#111827", fontSize: "13.5px", fontWeight: "700", textAlign: "right" }}>
                         {value}
                       </strong>
                     )}
@@ -1780,17 +1780,17 @@ export default function TeamCollectionPage({ config, search = "" }) {
                 <div
                   className="team-detail-row"
                   style={{
-                    background: "rgba(15, 23, 42, 0.6)",
-                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                    background: "#fdfbf7",
+                    border: "1px solid #ede7dd",
                     borderRadius: "12px",
                     padding: "12px 16px",
                     display: "flex",
-                    justify: "space-between",
+                    justifyContent: "space-between",
                     alignItems: "center",
                   }}
                 >
-                  <span style={{ color: "#94a3b8", fontSize: "13px", fontWeight: "600" }}>Added By</span>
-                  <strong style={{ color: "#cbd5e1", fontSize: "13px" }}>{getRecordValue(selected, "CREATED_BY")}</strong>
+                  <span style={{ color: "#6b7280", fontSize: "13px", fontWeight: "600" }}>Added By</span>
+                  <strong style={{ color: "#374151", fontSize: "13px" }}>{getRecordValue(selected, "CREATED_BY")}</strong>
                 </div>
               )}
             </div>

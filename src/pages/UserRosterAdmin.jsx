@@ -133,11 +133,11 @@ export default function UserRosterAdmin({ search = "" }) {
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
               <span style={{ fontSize: "24px" }}>👥</span>
-              <h2 style={{ margin: 0, fontSize: "24px", color: "#f8fafc", fontWeight: "800", letterSpacing: "-0.3px" }}>
+              <h2 style={{ margin: 0, fontSize: "24px", color: "#111827", fontWeight: "800", letterSpacing: "-0.3px" }}>
                 Manage Members Hub
               </h2>
             </div>
-            <p style={{ margin: 0, color: "#94a3b8", fontSize: "14px", lineHeight: "1.5" }}>
+            <p style={{ margin: 0, color: "#6b7280", fontSize: "14px", lineHeight: "1.5" }}>
               Control member access, assign system roles, positions, clusters, and account statuses.
             </p>
           </div>
@@ -156,7 +156,7 @@ export default function UserRosterAdmin({ search = "" }) {
             onClick={() => setRoleFilter("ALL")}
             className={`roster-pill ${roleFilter === "ALL" ? "active" : ""}`}
             style={{
-              background: roleFilter === "ALL" ? "linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)" : "rgba(255,255,255,0.04)",
+              background: roleFilter === "ALL" ? "linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)" : "#f7f3ea",
               boxShadow: roleFilter === "ALL" ? "0 4px 12px rgba(99, 102, 241, 0.3)" : "none",
             }}
           >
@@ -167,7 +167,7 @@ export default function UserRosterAdmin({ search = "" }) {
             onClick={() => setRoleFilter("ADMIN")}
             className={`roster-pill ${roleFilter === "ADMIN" ? "active" : ""}`}
             style={{
-              background: roleFilter === "ADMIN" ? "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)" : "rgba(255,255,255,0.04)",
+              background: roleFilter === "ADMIN" ? "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)" : "#f7f3ea",
               boxShadow: roleFilter === "ADMIN" ? "0 4px 12px rgba(245, 158, 11, 0.3)" : "none",
             }}
           >
@@ -178,7 +178,7 @@ export default function UserRosterAdmin({ search = "" }) {
             onClick={() => setRoleFilter("MEMBER")}
             className={`roster-pill ${roleFilter === "MEMBER" ? "active" : ""}`}
             style={{
-              background: roleFilter === "MEMBER" ? "linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)" : "rgba(255,255,255,0.04)",
+              background: roleFilter === "MEMBER" ? "linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)" : "#f7f3ea",
               boxShadow: roleFilter === "MEMBER" ? "0 4px 12px rgba(56, 189, 248, 0.3)" : "none",
             }}
           >
@@ -189,7 +189,7 @@ export default function UserRosterAdmin({ search = "" }) {
             onClick={() => setRoleFilter("INACTIVE")}
             className={`roster-pill ${roleFilter === "INACTIVE" ? "active" : ""}`}
             style={{
-              background: roleFilter === "INACTIVE" ? "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)" : "rgba(255,255,255,0.04)",
+              background: roleFilter === "INACTIVE" ? "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)" : "#f7f3ea",
               boxShadow: roleFilter === "INACTIVE" ? "0 4px 12px rgba(239, 68, 68, 0.3)" : "none",
             }}
           >
@@ -211,10 +211,10 @@ export default function UserRosterAdmin({ search = "" }) {
           minHeight="320px"
         />
       ) : filteredUsers.length === 0 ? (
-        <div style={{ padding: "50px 20px", textAlign: "center", background: "rgba(30, 27, 75, 0.35)", borderRadius: "20px", border: "1px dashed rgba(255,255,255,0.12)" }}>
+        <div style={{ padding: "50px 20px", textAlign: "center", background: "#ffffff", borderRadius: "20px", border: "1px dashed #d6cfc2" }}>
           <div style={{ fontSize: "42px", marginBottom: "14px" }}>🔍</div>
-          <h3 style={{ color: "#f8fafc", margin: "0 0 8px 0", fontSize: "18px" }}>No matching members found</h3>
-          <p style={{ color: "#94a3b8", margin: 0, fontSize: "14px" }}>Try adjusting your search query or filter selection.</p>
+          <h3 style={{ color: "#111827", margin: "0 0 8px 0", fontSize: "18px" }}>No matching members found</h3>
+          <p style={{ color: "#6b7280", margin: 0, fontSize: "14px" }}>Try adjusting your search query or filter selection.</p>
         </div>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
