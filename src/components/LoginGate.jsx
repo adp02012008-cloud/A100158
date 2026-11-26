@@ -452,7 +452,7 @@ export default function LoginGate({ children }) {
             {/* Column 1: Brand & Connect */}
             <div className="footer-col-left">
               <div className="footer-brand-row">
-                <span className="login-footer-badge">A#100158</span>
+                <span className="login-footer-badge">B#222</span>
                 <span className="login-footer-crafted">
                   Crafted &amp; Developed by <strong className="crafted-name">Dhashaprakash A</strong>
                 </span>
@@ -508,7 +508,7 @@ export default function LoginGate({ children }) {
                 <div className="feedback-text-block">
                   <div className="feedback-headline">Have a query? Found a bug? Have a suggestion?</div>
                   <div className="feedback-subline">
-                    Let me know — your feedback helps improve <strong className="purple-txt">A#100158</strong>.
+                    Let me know — your feedback helps improve <strong className="purple-txt">B#222</strong>.
                   </div>
                 </div>
               </div>
@@ -520,7 +520,7 @@ export default function LoginGate({ children }) {
             {/* Column 3: Copyright Box */}
             <div className="footer-col-right">
               <div className="copyright-title">
-                © 2026 <strong className="purple-txt">A#100158</strong>
+                © 2026 <strong className="purple-txt">B#222</strong>
               </div>
               <div className="copyright-sub">All Rights Reserved.</div>
             </div>
