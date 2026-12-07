@@ -427,9 +427,9 @@ export default function Profile() {
               <span
                 className="profile-badge-pill"
                 style={{
-                  background: profile?.role === "ADMIN" ? "linear-gradient(135deg, rgba(234, 179, 8, 0.3) 0%, rgba(202, 138, 4, 0.4) 100%)" : "rgba(99, 102, 241, 0.25)",
-                  border: profile?.role === "ADMIN" ? "1px solid #eab308" : "1px solid #6366f1",
-                  color: profile?.role === "ADMIN" ? "#fef08a" : "#a5b4fc",
+                  background: profile?.role === "ADMIN" ? "#fffbeb" : "#eef2ff",
+                  border: profile?.role === "ADMIN" ? "1px solid #fde68a" : "1px solid #c7d2fe",
+                  color: profile?.role === "ADMIN" ? "#b45309" : "#4338ca",
                 }}
               >
                 {profile?.role === "ADMIN" ? "👑 System Admin" : "🎓 Team Member"}
@@ -438,9 +438,9 @@ export default function Profile() {
               <span
                 className="profile-badge-pill"
                 style={{
-                  background: "rgba(255, 255, 255, 0.08)",
-                  border: "1px solid rgba(255, 255, 255, 0.15)",
-                  color: "#cbd5e1",
+                  background: "#ffffff",
+                  border: "1px solid #ede7dd",
+                  color: "#374151",
                 }}
               >
                 💼 {profile?.position || "Member"}
@@ -450,9 +450,9 @@ export default function Profile() {
                 <span
                   className="profile-badge-pill"
                   style={{
-                    background: "rgba(168, 85, 247, 0.25)",
-                    border: "1px solid #a855f7",
-                    color: "#e9d5ff",
+                    background: "#faf5ff",
+                    border: "1px solid #e9d5ff",
+                    color: "#7e22ce",
                   }}
                 >
                   🚀 {profile.clusterName}
@@ -462,9 +462,9 @@ export default function Profile() {
               <span
                 className="profile-badge-pill"
                 style={{
-                  background: profile?.status === "ACTIVE" ? "rgba(34, 197, 94, 0.2)" : "rgba(239, 68, 68, 0.2)",
-                  border: profile?.status === "ACTIVE" ? "1px solid #22c55e" : "1px solid #ef4444",
-                  color: profile?.status === "ACTIVE" ? "#4ade80" : "#f87171",
+                  background: profile?.status === "ACTIVE" ? "#f0fdf4" : "#fef2f2",
+                  border: profile?.status === "ACTIVE" ? "1px solid #bbf7d0" : "1px solid #fecaca",
+                  color: profile?.status === "ACTIVE" ? "#15803d" : "#dc2626",
                 }}
               >
                 {profile?.status === "ACTIVE" ? "🟢 ACTIVE" : "🔴 INACTIVE"}
@@ -479,9 +479,9 @@ export default function Profile() {
             disabled={showcaseLoading}
             className="profile-hero-btn"
             style={{
-              background: "rgba(255, 255, 255, 0.08)",
-              border: "1px solid rgba(255, 255, 255, 0.15)",
-              color: "#f8fafc",
+              background: "#ffffff",
+              border: "1px solid #ede7dd",
+              color: "#111827",
             }}
           >
             🔄 {showcaseLoading ? "Refreshing…" : "Refresh Portfolio"}
@@ -492,9 +492,9 @@ export default function Profile() {
               onClick={handleStartEdit}
               className="profile-hero-btn"
               style={{
-                background: "linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)",
+                background: "linear-gradient(135deg, #ea580c 0%, #f97316 100%)",
                 color: "#ffffff",
-                boxShadow: "0 4px 15px rgba(99, 102, 241, 0.4)",
+                boxShadow: "0 4px 15px rgba(234, 88, 12, 0.25)",
               }}
             >
               ✏️ Edit Profile
@@ -504,9 +504,9 @@ export default function Profile() {
               onClick={handleCancelEdit}
               className="profile-hero-btn"
               style={{
-                background: "rgba(239, 68, 68, 0.2)",
-                border: "1px solid rgba(239, 68, 68, 0.4)",
-                color: "#f87171",
+                background: "#fef2f2",
+                border: "1px solid #fecaca",
+                color: "#dc2626",
               }}
             >
               ✕ Cancel Edit
@@ -520,53 +520,53 @@ export default function Profile() {
         <div
           onClick={() => setActiveTab("COURSES")}
           className="profile-stat-card"
-          style={{ border: "1px solid rgba(99, 102, 241, 0.3)" }}
+          style={{ border: "1px solid #c7d2fe" }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ fontSize: "28px" }}>🎓</span>
-            <span style={{ fontSize: "22px", fontWeight: "800", color: "#818cf8" }}>{userCourses.length}</span>
+            <span style={{ fontSize: "22px", fontWeight: "800", color: "#4f46e5" }}>{userCourses.length}</span>
           </div>
-          <h4 style={{ margin: "10px 0 2px 0", color: "#f8fafc", fontSize: "15px", fontWeight: "700" }}>Completed Courses</h4>
-          <span style={{ fontSize: "12px", color: "#94a3b8" }}>Verified course progress</span>
+          <h4 style={{ margin: "10px 0 2px 0", color: "#111827", fontSize: "15px", fontWeight: "700" }}>Completed Courses</h4>
+          <span style={{ fontSize: "12px", color: "#6b7280" }}>Verified course progress</span>
         </div>
 
         <div
           onClick={() => setActiveTab("PROJECTS")}
           className="profile-stat-card"
-          style={{ border: "1px solid rgba(16, 185, 129, 0.3)" }}
+          style={{ border: "1px solid #a7f3d0" }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ fontSize: "28px" }}>🏆</span>
-            <span style={{ fontSize: "22px", fontWeight: "800", color: "#34d399" }}>{userProjects.length}</span>
+            <span style={{ fontSize: "22px", fontWeight: "800", color: "#059669" }}>{userProjects.length}</span>
           </div>
-          <h4 style={{ margin: "10px 0 2px 0", color: "#f8fafc", fontSize: "15px", fontWeight: "700" }}>Published Projects</h4>
-          <span style={{ fontSize: "12px", color: "#94a3b8" }}>Approved showcase items</span>
+          <h4 style={{ margin: "10px 0 2px 0", color: "#111827", fontSize: "15px", fontWeight: "700" }}>Published Projects</h4>
+          <span style={{ fontSize: "12px", color: "#6b7280" }}>Approved showcase items</span>
         </div>
 
         <div
           onClick={() => setActiveTab("HACKATHONS")}
           className="profile-stat-card"
-          style={{ border: "1px solid rgba(245, 158, 11, 0.3)" }}
+          style={{ border: "1px solid #fde68a" }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ fontSize: "28px" }}>🚀</span>
-            <span style={{ fontSize: "22px", fontWeight: "800", color: "#fbbf24" }}>{userHackathons.length}</span>
+            <span style={{ fontSize: "22px", fontWeight: "800", color: "#d97706" }}>{userHackathons.length}</span>
           </div>
-          <h4 style={{ margin: "10px 0 2px 0", color: "#f8fafc", fontSize: "15px", fontWeight: "700" }}>Hackathons Participated</h4>
-          <span style={{ fontSize: "12px", color: "#94a3b8" }}>Events & competitions</span>
+          <h4 style={{ margin: "10px 0 2px 0", color: "#111827", fontSize: "15px", fontWeight: "700" }}>Hackathons Participated</h4>
+          <span style={{ fontSize: "12px", color: "#6b7280" }}>Events & competitions</span>
         </div>
 
         <div
           onClick={() => setActiveTab("CERTIFICATES")}
           className="profile-stat-card"
-          style={{ border: "1px solid rgba(168, 85, 247, 0.3)" }}
+          style={{ border: "1px solid #e9d5ff" }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ fontSize: "28px" }}>📜</span>
-            <span style={{ fontSize: "22px", fontWeight: "800", color: "#c084fc" }}>{userCertificates.length}</span>
+            <span style={{ fontSize: "22px", fontWeight: "800", color: "#7e22ce" }}>{userCertificates.length}</span>
           </div>
-          <h4 style={{ margin: "10px 0 2px 0", color: "#f8fafc", fontSize: "15px", fontWeight: "700" }}>Verified Certificates</h4>
-          <span style={{ fontSize: "12px", color: "#94a3b8" }}>Official credentials</span>
+          <h4 style={{ margin: "10px 0 2px 0", color: "#111827", fontSize: "15px", fontWeight: "700" }}>Verified Certificates</h4>
+          <span style={{ fontSize: "12px", color: "#6b7280" }}>Official credentials</span>
         </div>
       </div>
 

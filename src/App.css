@@ -3035,9 +3035,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #f7f3ea;
+  color: #374151;
+  border: 1px solid #ede7dd;
   padding: 8px 16px;
   border-radius: 10px;
   font-size: 0.85rem;
@@ -3049,15 +3049,15 @@ h1, h2, h3, h4, h5, h6 {
   transition: all 0.2s ease;
 }
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #ffffff;
+  background: #ede7dd;
+  border-color: #d6cfc2;
+  color: #111827;
 }
 
 .btn-danger {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-  border: 1px solid rgba(248, 113, 113, 0.3);
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
   padding: 8px 14px;
   border-radius: 10px;
   font-size: 0.85rem;
@@ -3069,9 +3069,9 @@ h1, h2, h3, h4, h5, h6 {
   transition: all 0.2s ease;
 }
 .btn-danger:hover {
-  background: rgba(239, 68, 68, 0.28);
-  border-color: rgba(248, 113, 113, 0.5);
-  color: #fca5a5;
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #b91c1c;
 }
 
 /* ── Section & Filter Alignments ───────────────────────────── */
@@ -3218,9 +3218,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .task-domain-badge {
-  background: rgba(14, 165, 233, 0.15);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
   padding: 5px 12px;
   border-radius: 20px;
   font-size: 0.78rem;
@@ -3235,9 +3235,9 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
 }
 
-.priority-high { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.35); }
-.priority-medium { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); }
-.priority-low { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.35); }
+.priority-high { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+.priority-medium { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.priority-low { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
 
 .task-title {
   font-size: 1.25rem;
@@ -3566,16 +3566,16 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: space-between;
   align-items: center;
   padding: 6px 12px;
-  background: rgba(255, 255, 255, 0.08);
+  background: #f7f3ea;
   border-radius: 8px;
   font-size: 0.82rem;
   margin-top: 6px;
-  color: #f1f5f9;
+  color: #111827;
 }
 .file-chip button {
   background: none;
   border: none;
-  color: #f87171;
+  color: #dc2626;
   cursor: pointer;
   font-size: 1rem;
 }
@@ -3588,8 +3588,8 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 16px;
 }
 .submission-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #fdfbf7;
+  border: 1px solid #ede7dd;
   padding: 18px;
   border-radius: 14px;
 }
@@ -3601,13 +3601,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 .submission-card-header small {
   display: block;
-  color: #94a3b8;
+  color: #6b7280;
   margin-top: 2px;
 }
 .submission-notes {
   font-size: 0.9rem;
-  color: #e2e8f0;
-  background: rgba(2, 6, 23, 0.4);
+  color: #374151;
+  background: #ffffff;
+  border: 1px solid #ede7dd;
   padding: 10px 14px;
   border-radius: 10px;
   margin-bottom: 12px;
@@ -3642,10 +3643,10 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 10px;
 }
 .file-preview-item {
-  background: rgba(2, 6, 23, 0.5);
+  background: #fdfbf7;
   padding: 10px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid #ede7dd;
   text-align: center;
 }
 .img-preview {
@@ -3657,7 +3658,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .file-download-link {
   font-size: 0.75rem;
-  color: #38bdf8;
+  color: #0369a1;
   text-decoration: none;
   display: block;
   overflow: hidden;

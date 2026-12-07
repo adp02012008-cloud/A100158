@@ -442,22 +442,22 @@ export default function TaskAssignmentAdmin({ search = "" }) {
                       flexShrink: 0,
                       background:
                         (t.priority || "Medium").toLowerCase() === "high"
-                          ? "rgba(239, 68, 68, 0.2)"
+                          ? "#fef2f2"
                           : (t.priority || "Medium").toLowerCase() === "low"
-                          ? "rgba(34, 197, 94, 0.2)"
-                          : "rgba(245, 158, 11, 0.2)",
+                          ? "#f0fdf4"
+                          : "#fffbeb",
                       color:
                         (t.priority || "Medium").toLowerCase() === "high"
-                          ? "#f87171"
+                          ? "#dc2626"
                           : (t.priority || "Medium").toLowerCase() === "low"
-                          ? "#4ade80"
-                          : "#fbbf24",
+                          ? "#15803d"
+                          : "#b45309",
                       border:
                         (t.priority || "Medium").toLowerCase() === "high"
-                          ? "1px solid rgba(239, 68, 68, 0.4)"
+                          ? "1px solid #fecaca"
                           : (t.priority || "Medium").toLowerCase() === "low"
-                          ? "1px solid rgba(34, 197, 94, 0.4)"
-                          : "1px solid rgba(245, 158, 11, 0.4)",
+                          ? "1px solid #bbf7d0"
+                          : "1px solid #fde68a",
                     }}
                   >
                     {t.priority} Priority
@@ -486,28 +486,28 @@ export default function TaskAssignmentAdmin({ search = "" }) {
                       fontSize: "11px",
                       background:
                         effStatus === "Completed"
-                          ? "rgba(34, 197, 94, 0.2)"
+                          ? "#f0fdf4"
                           : effStatus === "Under Review"
-                          ? "rgba(192, 132, 252, 0.2)"
+                          ? "#faf5ff"
                           : effStatus === "Changes Requested"
-                          ? "rgba(239, 68, 68, 0.2)"
-                          : "rgba(56, 189, 248, 0.2)",
+                          ? "#fef2f2"
+                          : "#f0f9ff",
                       color:
                         effStatus === "Completed"
-                          ? "#4ade80"
+                          ? "#15803d"
                           : effStatus === "Under Review"
-                          ? "#c084fc"
+                          ? "#7e22ce"
                           : effStatus === "Changes Requested"
-                          ? "#f87171"
-                          : "#38bdf8",
+                          ? "#dc2626"
+                          : "#0369a1",
                       border:
                         effStatus === "Completed"
-                          ? "1px solid rgba(34, 197, 94, 0.35)"
+                          ? "1px solid #bbf7d0"
                           : effStatus === "Under Review"
-                          ? "1px solid rgba(192, 132, 252, 0.35)"
+                          ? "1px solid #e9d5ff"
                           : effStatus === "Changes Requested"
-                          ? "1px solid rgba(239, 68, 68, 0.35)"
-                          : "1px solid rgba(56, 189, 248, 0.35)",
+                          ? "1px solid #fecaca"
+                          : "1px solid #bae6fd",
                     }}
                   >
                     {effStatus === "Completed"
@@ -524,7 +524,7 @@ export default function TaskAssignmentAdmin({ search = "" }) {
 
                 {/* Assigned Squad / Members Section */}
                 <div style={{ marginBottom: "18px" }}>
-                  <div style={{ fontSize: "12px", color: "#a78bfa", marginBottom: "8px", fontWeight: "600", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <div style={{ fontSize: "12px", color: "#4f46e5", marginBottom: "8px", fontWeight: "600", display: "flex", alignItems: "center", gap: "6px" }}>
                     <span>👥</span> Assigned Squad / Members:
                   </div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
@@ -536,13 +536,13 @@ export default function TaskAssignmentAdmin({ search = "" }) {
                         <span
                           key={typeof item === "object" ? item._id || idx : item}
                           style={{
-                            background: "rgba(139, 92, 246, 0.15)",
-                            border: "1px solid rgba(167, 139, 250, 0.25)",
+                            background: "#eef2ff",
+                            border: "1px solid #c7d2fe",
                             padding: "4px 10px",
                             borderRadius: "14px",
                             fontSize: "12px",
-                            color: "#e2e8f0",
-                            fontWeight: "500",
+                            color: "#3730a3",
+                            fontWeight: "600",
                             display: "inline-flex",
                             alignItems: "center",
                             gap: "5px",
@@ -564,9 +564,9 @@ export default function TaskAssignmentAdmin({ search = "" }) {
                       fontSize: "11.5px",
                       padding: "8px 4px",
                       borderRadius: "10px",
-                      background: "linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(99, 102, 241, 0.15) 100%)",
-                      color: "#a5b4fc",
-                      border: "1px solid rgba(99, 102, 241, 0.4)",
+                      background: "#eef2ff",
+                      color: "#4338ca",
+                      border: "1px solid #c7d2fe",
                       fontWeight: "600",
                       cursor: "pointer",
                       display: "inline-flex",
@@ -586,9 +586,9 @@ export default function TaskAssignmentAdmin({ search = "" }) {
                       fontSize: "11.5px",
                       padding: "8px 4px",
                       borderRadius: "10px",
-                      background: "linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(16, 185, 129, 0.15) 100%)",
-                      color: "#6ee7b7",
-                      border: "1px solid rgba(16, 185, 129, 0.4)",
+                      background: "#ecfdf5",
+                      color: "#047857",
+                      border: "1px solid #a7f3d0",
                       fontWeight: "600",
                       cursor: "pointer",
                       display: "inline-flex",
@@ -608,9 +608,9 @@ export default function TaskAssignmentAdmin({ search = "" }) {
                       fontSize: "11.5px",
                       padding: "8px 4px",
                       borderRadius: "10px",
-                      background: "linear-gradient(135deg, rgba(239, 68, 68, 0.25) 0%, rgba(239, 68, 68, 0.15) 100%)",
-                      color: "#fca5a5",
-                      border: "1px solid rgba(239, 68, 68, 0.4)",
+                      background: "#fef2f2",
+                      color: "#b91c1c",
+                      border: "1px solid #fecaca",
                       fontWeight: "600",
                       cursor: "pointer",
                       display: "inline-flex",
@@ -914,7 +914,7 @@ export default function TaskAssignmentAdmin({ search = "" }) {
                       {/* Admin Review Action Box */}
                       <div style={{ marginTop: "14px", background: "#ffffff", padding: "12px", borderRadius: "8px", border: "1px solid #ede7dd" }}>
                         {isSelfSubmission && (
-                          <div style={{ fontSize: "0.8rem", color: "#fbbf24", marginBottom: "8px", fontWeight: 600 }}>
+                          <div style={{ fontSize: "0.8rem", color: "#b45309", marginBottom: "8px", fontWeight: 600 }}>
                             ⭐ Self-Review Authorized: As an Admin, you are reviewing your own submission.
                           </div>
                         )}
@@ -922,15 +922,15 @@ export default function TaskAssignmentAdmin({ search = "" }) {
                         {reviewingSubId === sub.id ? (
                           <div>
                             <div style={{ display: "flex", gap: "12px", marginBottom: "10px", flexWrap: "wrap" }}>
-                              <label style={{ cursor: "pointer", color: "#4ade80", fontWeight: 600 }}>
+                              <label style={{ cursor: "pointer", color: "#15803d", fontWeight: 600 }}>
                                 <input type="radio" name={`dec-${sub.id}`} value="APPROVED" checked={reviewDecision === "APPROVED"} onChange={() => setReviewDecision("APPROVED")} />
                                 {" "}✅ Approve
                               </label>
-                              <label style={{ cursor: "pointer", color: "#f87171", fontWeight: 600 }}>
+                              <label style={{ cursor: "pointer", color: "#dc2626", fontWeight: 600 }}>
                                 <input type="radio" name={`dec-${sub.id}`} value="CHANGES_REQUESTED" checked={reviewDecision === "CHANGES_REQUESTED"} onChange={() => setReviewDecision("CHANGES_REQUESTED")} />
                                 {" "}⚠️ Request Changes
                               </label>
-                              <label style={{ cursor: "pointer", color: "#38bdf8", fontWeight: 600 }}>
+                              <label style={{ cursor: "pointer", color: "#0369a1", fontWeight: 600 }}>
                                 <input type="radio" name={`dec-${sub.id}`} value="COMMENTED" checked={reviewDecision === "COMMENTED"} onChange={() => setReviewDecision("COMMENTED")} />
                                 {" "}💬 Comment Only
                               </label>

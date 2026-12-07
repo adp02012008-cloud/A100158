@@ -794,10 +794,10 @@ function ImageOrUrlInput({ field, value, onChange, readOnly }) {
             </div>
           )}
           <div style={{ flex: 1, overflow: "hidden" }}>
-            <span style={{ fontSize: "12px", fontWeight: "700", color: "#34d399", display: "block" }}>
+            <span style={{ fontSize: "12px", fontWeight: "700", color: "#15803d", display: "block" }}>
               ✓ Photo/File URL Attached
             </span>
-            <small style={{ fontSize: "11px", color: "#94a3b8", display: "block", textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
+            <small style={{ fontSize: "11px", color: "#6b7280", display: "block", textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
               {value.length > 45 ? value.substring(0, 45) + "…" : value}
             </small>
           </div>
@@ -805,7 +805,7 @@ function ImageOrUrlInput({ field, value, onChange, readOnly }) {
             <button
               type="button"
               onClick={() => setCropperOpen(true)}
-              style={{ background: "rgba(99, 102, 241, 0.25)", border: "1px solid rgba(99, 102, 241, 0.4)", color: "#a5b4fc", fontSize: "11px", fontWeight: "700", padding: "4px 10px", borderRadius: "8px", cursor: "pointer" }}
+              style={{ background: "#eef2ff", border: "1px solid #c7d2fe", color: "#4338ca", fontSize: "11px", fontWeight: "700", padding: "4px 10px", borderRadius: "8px", cursor: "pointer" }}
             >
               ✂️ Crop
             </button>
@@ -814,7 +814,7 @@ function ImageOrUrlInput({ field, value, onChange, readOnly }) {
             <button
               type="button"
               onClick={() => onChange("")}
-              style={{ background: "rgba(239, 68, 68, 0.2)", border: "1px solid rgba(239, 68, 68, 0.4)", color: "#f87171", fontSize: "11px", fontWeight: "700", padding: "4px 10px", borderRadius: "8px", cursor: "pointer" }}
+              style={{ background: "#fef2f2", border: "1px solid #fecaca", color: "#dc2626", fontSize: "11px", fontWeight: "700", padding: "4px 10px", borderRadius: "8px", cursor: "pointer" }}
             >
               Remove
             </button>
@@ -1381,27 +1381,27 @@ export default function TeamCollectionPage({ config, search = "" }) {
                   {(github || demo || ppt || driveFolder || (link && !link.startsWith("data:"))) && (
                     <div className="team-record-links" style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "14px" }}>
                       {github && (
-                        <a href={github} target="_blank" rel="noopener noreferrer" style={{ fontSize: "11.5px", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", color: "#cbd5e1", padding: "4px 10px", borderRadius: "8px", textDecoration: "none", fontWeight: "600" }}>
+                        <a href={github} target="_blank" rel="noopener noreferrer" style={{ fontSize: "11.5px", background: "#f7f3ea", border: "1px solid #ede7dd", color: "#374151", padding: "4px 10px", borderRadius: "8px", textDecoration: "none", fontWeight: "600" }}>
                           💻 GitHub
                         </a>
                       )}
                       {demo && (
-                        <a href={demo} target="_blank" rel="noopener noreferrer" style={{ fontSize: "11.5px", background: "rgba(59, 130, 246, 0.2)", border: "1px solid rgba(59, 130, 246, 0.4)", color: "#60a5fa", padding: "4px 10px", borderRadius: "8px", textDecoration: "none", fontWeight: "600" }}>
+                        <a href={demo} target="_blank" rel="noopener noreferrer" style={{ fontSize: "11.5px", background: "#eff6ff", border: "1px solid #bfdbfe", color: "#1d4ed8", padding: "4px 10px", borderRadius: "8px", textDecoration: "none", fontWeight: "600" }}>
                           🔗 Live Demo
                         </a>
                       )}
                       {ppt && (
-                        <a href={ppt} target="_blank" rel="noopener noreferrer" style={{ fontSize: "11.5px", background: "rgba(168, 85, 247, 0.2)", border: "1px solid rgba(168, 85, 247, 0.4)", color: "#c084fc", padding: "4px 10px", borderRadius: "8px", textDecoration: "none", fontWeight: "600" }}>
+                        <a href={ppt} target="_blank" rel="noopener noreferrer" style={{ fontSize: "11.5px", background: "#faf5ff", border: "1px solid #e9d5ff", color: "#7e22ce", padding: "4px 10px", borderRadius: "8px", textDecoration: "none", fontWeight: "600" }}>
                           📊 Presentation
                         </a>
                       )}
                       {driveFolder && (
-                        <a href={driveFolder} target="_blank" rel="noopener noreferrer" style={{ fontSize: "11.5px", background: "rgba(34, 197, 94, 0.2)", border: "1px solid rgba(34, 197, 94, 0.4)", color: "#4ade80", padding: "4px 10px", borderRadius: "8px", textDecoration: "none", fontWeight: "600" }}>
+                        <a href={driveFolder} target="_blank" rel="noopener noreferrer" style={{ fontSize: "11.5px", background: "#f0fdf4", border: "1px solid #bbf7d0", color: "#15803d", padding: "4px 10px", borderRadius: "8px", textDecoration: "none", fontWeight: "600" }}>
                           📁 Drive
                         </a>
                       )}
                       {link && !link.startsWith("data:") && (
-                        <a href={link} target="_blank" rel="noopener noreferrer" style={{ fontSize: "11.5px", background: "rgba(245, 158, 11, 0.2)", border: "1px solid rgba(245, 158, 11, 0.4)", color: "#fbbf24", padding: "4px 10px", borderRadius: "8px", textDecoration: "none", fontWeight: "600" }}>
+                        <a href={link} target="_blank" rel="noopener noreferrer" style={{ fontSize: "11.5px", background: "#fffbeb", border: "1px solid #fde68a", color: "#b45309", padding: "4px 10px", borderRadius: "8px", textDecoration: "none", fontWeight: "600" }}>
                           🔗 Open Link
                         </a>
                       )}

@@ -261,9 +261,9 @@ export default function UserRosterAdmin({ search = "" }) {
                             padding: "3px 10px",
                             borderRadius: "20px",
                             fontWeight: "600",
-                            background: isTargetAdmin ? "rgba(245, 158, 11, 0.18)" : "rgba(99, 102, 241, 0.18)",
-                            color: isTargetAdmin ? "#fbbf24" : "#a5b4fc",
-                            border: isTargetAdmin ? "1px solid rgba(245, 158, 11, 0.35)" : "1px solid rgba(99, 102, 241, 0.35)",
+                            background: isTargetAdmin ? "#fffbeb" : "#eef2ff",
+                            color: isTargetAdmin ? "#b45309" : "#4338ca",
+                            border: isTargetAdmin ? "1px solid #fde68a" : "1px solid #c7d2fe",
                             letterSpacing: "0.3px",
                           }}
                         >
@@ -275,9 +275,9 @@ export default function UserRosterAdmin({ search = "" }) {
                             fontSize: "11px",
                             padding: "3px 10px",
                             borderRadius: "20px",
-                            background: isTargetActive ? "rgba(34, 197, 94, 0.15)" : "rgba(239, 68, 68, 0.15)",
-                            color: isTargetActive ? "#4ade80" : "#f87171",
-                            border: isTargetActive ? "1px solid rgba(34, 197, 94, 0.3)" : "1px solid rgba(239, 68, 68, 0.3)",
+                            background: isTargetActive ? "#f0fdf4" : "#fef2f2",
+                            color: isTargetActive ? "#15803d" : "#dc2626",
+                            border: isTargetActive ? "1px solid #bbf7d0" : "1px solid #fecaca",
                             fontWeight: "600",
                             letterSpacing: "0.3px",
                           }}
@@ -321,9 +321,9 @@ export default function UserRosterAdmin({ search = "" }) {
                     disabled={isProcessing}
                     className="user-roster-action-btn"
                     style={{
-                      background: isTargetAdmin ? "rgba(99, 102, 241, 0.15)" : "rgba(245, 158, 11, 0.15)",
-                      color: isTargetAdmin ? "#818cf8" : "#fbbf24",
-                      border: isTargetAdmin ? "1px solid rgba(99, 102, 241, 0.3)" : "1px solid rgba(245, 158, 11, 0.3)",
+                      background: isTargetAdmin ? "#eef2ff" : "#fffbeb",
+                      color: isTargetAdmin ? "#4338ca" : "#b45309",
+                      border: isTargetAdmin ? "1px solid #c7d2fe" : "1px solid #fde68a",
                     }}
                     onClick={() => handleRoleToggle(user)}
                     title={isTargetAdmin ? "Demote Admin to Member" : "Promote Member to Admin"}
@@ -337,9 +337,9 @@ export default function UserRosterAdmin({ search = "" }) {
                     disabled={isProcessing}
                     className="user-roster-action-btn"
                     style={{
-                      background: isTargetActive ? "rgba(239, 68, 68, 0.15)" : "rgba(34, 197, 94, 0.15)",
-                      color: isTargetActive ? "#f87171" : "#4ade80",
-                      border: isTargetActive ? "1px solid rgba(239, 68, 68, 0.3)" : "1px solid rgba(34, 197, 94, 0.3)",
+                      background: isTargetActive ? "#fef2f2" : "#f0fdf4",
+                      color: isTargetActive ? "#dc2626" : "#15803d",
+                      border: isTargetActive ? "1px solid #fecaca" : "1px solid #bbf7d0",
                     }}
                     onClick={() => handleStatusToggle(user)}
                   >

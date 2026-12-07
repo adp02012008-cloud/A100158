@@ -1616,10 +1616,10 @@ export default function Opportunities({ search: navbarSearch = "" }) {
                     {(thoughtsOpp.thoughts || []).length === 0 ? (
                       <div className="opp-empty-feed">
                         <div style={{ fontSize: 36, marginBottom: 8 }}>💡</div>
-                        <div style={{ fontWeight: 700, fontSize: 15, color: "#f1f5f9" }}>
+                        <div style={{ fontWeight: 700, fontSize: 15, color: "#111827" }}>
                           No discussions yet
                         </div>
-                        <div style={{ fontSize: 13, color: "#94a3b8", marginTop: 4 }}>
+                        <div style={{ fontSize: 13, color: "#6b7280", marginTop: 4 }}>
                           Looking for teammates? Have an idea? Post below to start the conversation!
                         </div>
                       </div>
@@ -1749,7 +1749,7 @@ export default function Opportunities({ search: navbarSearch = "" }) {
               {thoughtsTab === "interested" && (
                 <div className="opp-interested-directory">
                   <div className="opp-directory-header">
-                    <span style={{ fontSize: 13, color: "#cbd5e1" }}>
+                    <span style={{ fontSize: 13, color: "#4b5563" }}>
                       Showing members who indicated they want to participate in this opportunity:
                     </span>
                   </div>
@@ -1757,10 +1757,10 @@ export default function Opportunities({ search: navbarSearch = "" }) {
                   {(thoughtsOpp.interestedUsers || []).length === 0 ? (
                     <div className="opp-empty-feed">
                       <div style={{ fontSize: 36, marginBottom: 8 }}>🙋</div>
-                      <div style={{ fontWeight: 700, fontSize: 15, color: "#f1f5f9" }}>
+                      <div style={{ fontWeight: 700, fontSize: 15, color: "#111827" }}>
                         No members RSVP'd yet
                       </div>
-                      <div style={{ fontSize: 13, color: "#94a3b8", marginTop: 4 }}>
+                      <div style={{ fontSize: 13, color: "#6b7280", marginTop: 4 }}>
                         Click "I'm Interested" above to be the first to RSVP!
                       </div>
                     </div>
