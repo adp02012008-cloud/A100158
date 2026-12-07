@@ -320,7 +320,7 @@ export default function TaskAssignmentAdmin({ search = "" }) {
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
               <span style={{ fontSize: "24px" }}>📋</span>
-              <h2 style={{ margin: 0, fontSize: "23px", color: "#ffffff", fontWeight: "800", letterSpacing: "-0.3px", fontFamily: "var(--font-heading)" }}>
+              <h2 style={{ margin: 0, fontSize: "23px", color: "#111827", fontWeight: "800", letterSpacing: "-0.3px", fontFamily: "var(--font-heading)" }}>
                 Task & Domain Assignments
               </h2>
             </div>
@@ -387,7 +387,7 @@ export default function TaskAssignmentAdmin({ search = "" }) {
           </div>
 
           <div className="task-filter-count">
-            Showing <strong style={{ color: "#ffffff" }}>{filteredTasks.length}</strong> of {tasks.length} tasks
+            Showing <strong style={{ color: "#111827" }}>{filteredTasks.length}</strong> of {tasks.length} tasks
           </div>
         </div>
       </div>
@@ -397,7 +397,7 @@ export default function TaskAssignmentAdmin({ search = "" }) {
         {filteredTasks.length === 0 ? (
           <div className="task-empty-card">
             <div style={{ fontSize: "42px", marginBottom: "14px" }}>📋</div>
-            <h3 style={{ color: "#ffffff", margin: "0 0 8px 0", fontSize: "18px" }}>No matching tasks found</h3>
+            <h3 style={{ color: "#111827", margin: "0 0 8px 0", fontSize: "18px" }}>No matching tasks found</h3>
             <p style={{ color: "#a78bfa", margin: 0, fontSize: "14px" }}>
               Click <strong style={{ color: "#3b82f6" }}>"➕ Assign New Task"</strong> above to assign work to members!
             </p>

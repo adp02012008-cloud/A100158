@@ -4847,11 +4847,10 @@ h1, h2, h3, h4, h5, h6 {
 .task-admin-hub {
   padding: 26px 30px;
   margin-bottom: 24px;
-  background: linear-gradient(135deg, rgba(26, 15, 52, 0.85) 0%, rgba(35, 18, 68, 0.95) 100%);
-  border: 1px solid rgba(167, 139, 250, 0.25);
+  background: #ffffff;
+  border: 1px solid #ede7dd;
   border-radius: 20px;
-  backdrop-filter: blur(18px);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 28px rgba(17, 24, 39, 0.05);
 }
 
 .task-admin-hub-top {
@@ -4865,12 +4864,12 @@ h1, h2, h3, h4, h5, h6 {
 .task-admin-assign-btn {
   font-size: 13.5px;
   padding: 10px 22px;
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
   color: #fff;
   border: none;
   border-radius: 12px;
   font-weight: 600;
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.25);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -4886,7 +4885,7 @@ h1, h2, h3, h4, h5, h6 {
   flex-wrap: wrap;
   align-items: center;
   padding-top: 18px;
-  border-top: 1px solid rgba(167, 139, 250, 0.15);
+  border-top: 1px solid #ede7dd;
 }
 
 .task-filter-group {
@@ -4898,16 +4897,16 @@ h1, h2, h3, h4, h5, h6 {
 .task-filter-label {
   font-size: 12.5px;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #374151;
   white-space: nowrap;
 }
 
 .task-filter-select {
   padding: 8px 14px;
   border-radius: 10px;
-  background: rgba(26, 15, 52, 0.9);
-  border: 1px solid rgba(167, 139, 250, 0.25);
-  color: #f8fafc;
+  background: #fdfbf7;
+  border: 1px solid #ede7dd;
+  color: #111827;
   font-size: 13px;
   outline: none;
   cursor: pointer;
@@ -4918,7 +4917,7 @@ h1, h2, h3, h4, h5, h6 {
 .task-filter-count {
   margin-left: auto;
   font-size: 12.5px;
-  color: #a78bfa;
+  color: #4f46e5;
 }
 
 .task-admin-grid {
@@ -4940,19 +4939,18 @@ h1, h2, h3, h4, h5, h6 {
 .task-empty-card {
   padding: 50px 20px;
   text-align: center;
-  background: rgba(35, 18, 68, 0.4);
+  background: #ffffff;
   border-radius: 20px;
-  border: 1px dashed rgba(167, 139, 250, 0.2);
+  border: 1px dashed #d6cfc2;
   grid-column: 1 / -1;
 }
 
 .task-admin-card {
   padding: 22px 24px;
-  background: linear-gradient(135deg, rgba(35, 18, 68, 0.7) 0%, rgba(26, 15, 52, 0.85) 100%);
+  background: #ffffff;
   border-radius: 18px;
-  border: 1px solid rgba(167, 139, 250, 0.2);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(16px);
+  border: 1px solid #ede7dd;
+  box-shadow: 0 4px 20px rgba(17, 24, 39, 0.05);
   display: flex;
   flex-direction: column;
   transition: all 0.2s ease;
@@ -4968,7 +4966,7 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0 0 8px 0;
   font-size: 18px;
   font-weight: 700;
-  color: #ffffff;
+  color: #111827;
   line-height: 1.35;
   letter-spacing: -0.2px;
   word-break: break-word;
@@ -4977,7 +4975,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .task-card-desc {
   font-size: 13.5px;
-  color: #cbd5e1;
+  color: #4b5563;
   line-height: 1.55;
   margin-bottom: 16px;
   flex-grow: 1;
@@ -4990,12 +4988,12 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: space-between;
   align-items: center;
   padding: 10px 14px;
-  background: rgba(26, 15, 52, 0.6);
-  border: 1px solid rgba(167, 139, 250, 0.15);
+  background: #fdfbf7;
+  border: 1px solid #ede7dd;
   border-radius: 12px;
   margin-bottom: 14px;
   font-size: 12.5px;
-  color: #cbd5e1;
+  color: #4b5563;
   gap: 10px;
   flex-wrap: wrap;
   min-width: 0;
@@ -5008,7 +5006,7 @@ h1, h2, h3, h4, h5, h6 {
   gap: 8px;
   margin-top: auto;
   padding-top: 14px;
-  border-top: 1px solid rgba(167, 139, 250, 0.15);
+  border-top: 1px solid #ede7dd;
   width: 100%;
   box-sizing: border-box;
 }

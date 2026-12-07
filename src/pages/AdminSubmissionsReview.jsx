@@ -334,7 +334,7 @@ export default function AdminSubmissionsReview({ search = "" }) {
                     </h3>
 
                     <div className="review-submitter-text">
-                      Submitted by: <strong style={{ color: "#f8fafc" }}>{submitterName}</strong> ({getDisplayEmail(sub.submittedBy)})
+                      Submitted by: <strong style={{ color: "#111827" }}>{submitterName}</strong> ({getDisplayEmail(sub.submittedBy)})
                     </div>
                     <div className="review-date-text">
                       📅 Date: {new Date(sub.submittedAt).toLocaleString()}
@@ -442,7 +442,7 @@ export default function AdminSubmissionsReview({ search = "" }) {
                     <div style={{ color: "#fbbf24", fontWeight: "700", fontSize: "13px", display: "flex", alignItems: "center", gap: "6px" }}>
                       ⚠️ Previous Admin Correction Request (Reason V{prevChangesRequested.version || 1} Was Not Approved):
                     </div>
-                    <div style={{ color: "#f8fafc", fontSize: "13px", marginTop: "4px", fontStyle: "italic" }}>
+                    <div style={{ color: "#374151", fontSize: "13px", marginTop: "4px", fontStyle: "italic" }}>
                       "{prevChangesRequested.feedback || "Admin requested corrections on the previous version before approving."}"
                     </div>
                     <div style={{ color: "#94a3b8", fontSize: "11px", marginTop: "6px" }}>
@@ -566,7 +566,7 @@ export default function AdminSubmissionsReview({ search = "" }) {
                     style={{
                       background: "rgba(255, 255, 255, 0.08)",
                       border: "1px solid rgba(255, 255, 255, 0.15)",
-                      color: "#cbd5e1",
+                      color: "#374151",
                     }}
                   >
                     ✏️ Edit Deliverable & Unlock Member Window
