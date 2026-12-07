@@ -44,6 +44,10 @@ const certificateSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    images: {
+      type: [String],
+      default: [],
+    },
     status: {
       type: String,
       required: true,

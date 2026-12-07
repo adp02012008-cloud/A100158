@@ -48,7 +48,8 @@ export async function createOpportunity(req, res) {
       rewardPoints: b.rewardPoints || b.REWARD_POINTS || "",
       facultyMentor: b.facultyMentor || b.FACULTY_MENTOR || "",
       contactInfo: b.contactInfo || b.CONTACT_INFO || "",
-      bannerImage: b.bannerImage || b.BANNER_IMAGE || b.image || "",
+      bannerImage: b.bannerImage || b.BANNER_IMAGE || b.image || (Array.isArray(b.images) ? b.images[0] : "") || "",
+      images: Array.isArray(b.images) ? b.images.filter(Boolean) : (b.bannerImage || b.BANNER_IMAGE ? [b.bannerImage || b.BANNER_IMAGE] : []),
       status: b.status || b.STATUS || "Open",
       createdBy: req.user?._id,
       interestedUsers: [],
@@ -134,7 +135,12 @@ export async function updateOpportunity(req, res) {
     if (b.rewardPoints !== undefined) opportunity.rewardPoints = b.rewardPoints;
     if (b.facultyMentor !== undefined) opportunity.facultyMentor = b.facultyMentor;
     if (b.contactInfo !== undefined) opportunity.contactInfo = b.contactInfo;
-    if (b.bannerImage !== undefined) opportunity.bannerImage = b.bannerImage;
+    if (Array.isArray(b.images)) {
+      opportunity.images = b.images.filter(Boolean);
+      opportunity.bannerImage = b.bannerImage !== undefined ? b.bannerImage : (opportunity.images[0] || "");
+    } else if (b.bannerImage !== undefined) {
+      opportunity.bannerImage = b.bannerImage;
+    }
     if (b.status !== undefined || b.STATUS !== undefined) opportunity.status = b.status || b.STATUS || "Open";
 
     await opportunity.save();

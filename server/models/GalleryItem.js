@@ -25,6 +25,10 @@ const galleryItemSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    images: {
+      type: [String],
+      default: [],
+    },
     caption: {
       type: String,
       required: true,

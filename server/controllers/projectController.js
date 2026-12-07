@@ -21,7 +21,8 @@ export async function createProject(req, res) {
     const memberNames = b.memberNames || b.MEMBERS || b.members || "";
     const github = b.github || b.GITHUB || b.githubUrl || "";
     const demo = b.demo || b.DEMO || b.liveDemo || "";
-    const image = b.image || b.IMAGE || b.COVER_IMAGE || b.imageUrl || "";
+    const images = Array.isArray(b.images) ? b.images.filter(Boolean) : (Array.isArray(b.IMAGES) ? b.IMAGES.filter(Boolean) : []);
+    const image = b.image || b.IMAGE || b.COVER_IMAGE || b.imageUrl || images[0] || "";
 
     const project = await Project.create({
       ...b,
@@ -35,6 +36,7 @@ export async function createProject(req, res) {
       github,
       demo,
       image,
+      images: images.length > 0 ? images : (image ? [image] : []),
       createdBy: req.user._id,
     });
     return res.status(201).json({ success: true, project });
@@ -79,7 +81,13 @@ export async function updateProject(req, res) {
     if (b.memberNames || b.MEMBERS) project.memberNames = b.memberNames || b.MEMBERS;
     if (b.github || b.GITHUB !== undefined) project.github = b.github || b.GITHUB;
     if (b.demo || b.DEMO !== undefined) project.demo = b.demo || b.DEMO;
-    if (b.image || b.IMAGE || b.COVER_IMAGE !== undefined) project.image = b.image || b.IMAGE || b.COVER_IMAGE;
+    if (Array.isArray(b.images || b.IMAGES)) {
+      const imgs = (b.images || b.IMAGES).filter(Boolean);
+      project.images = imgs;
+      project.image = b.image || b.IMAGE || b.COVER_IMAGE || imgs[0] || "";
+    } else if (b.image || b.IMAGE || b.COVER_IMAGE !== undefined) {
+      project.image = b.image || b.IMAGE || b.COVER_IMAGE;
+    }
 
     await project.save();
     return res.json({ success: true, project });

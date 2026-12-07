@@ -49,7 +49,9 @@ export default function Opportunities({ search: navbarSearch = "" }) {
     facultyMentor: "",
     contactInfo: "",
     bannerImage: "",
+    images: [],
   });
+  const [oppImgUrlInput, setOppImgUrlInput] = useState("");
 
   // Circular / Announcement Text Importer State
   const [circularText, setCircularText] = useState("");
@@ -271,7 +273,9 @@ export default function Opportunities({ search: navbarSearch = "" }) {
       facultyMentor: opp.facultyMentor || "",
       contactInfo: opp.contactInfo || "",
       bannerImage: opp.bannerImage || "",
+      images: Array.isArray(opp.images) && opp.images.length > 0 ? opp.images : (opp.bannerImage ? [opp.bannerImage] : []),
     });
+    setOppImgUrlInput("");
     setShowAddModal(true);
   };
 
@@ -298,7 +302,9 @@ export default function Opportunities({ search: navbarSearch = "" }) {
       facultyMentor: "",
       contactInfo: "",
       bannerImage: "",
+      images: [],
     });
+    setOppImgUrlInput("");
     setCircularText("");
     setShowImporter(false);
     setShowAddModal(true);
@@ -332,7 +338,8 @@ export default function Opportunities({ search: navbarSearch = "" }) {
         pskillEligibility: formData.pskillEligibility.trim() || "",
         facultyMentor: formData.facultyMentor.trim() || "",
         contactInfo: formData.contactInfo.trim() || "",
-        bannerImage: formData.bannerImage.trim() || "",
+        images: Array.isArray(formData.images) ? formData.images.filter(Boolean) : [],
+        bannerImage: (Array.isArray(formData.images) && formData.images[0]) || formData.bannerImage.trim() || "",
       };
 
       if (editingOpp) {
@@ -732,6 +739,27 @@ export default function Opportunities({ search: navbarSearch = "" }) {
 
                 {/* Body Content */}
                 <div className="opp-card-body">
+                  {(() => {
+                    const cardImgs = Array.isArray(opp.images) && opp.images.length > 0
+                      ? opp.images.filter(Boolean)
+                      : (opp.bannerImage ? [opp.bannerImage] : []);
+                    if (cardImgs.length === 0) return null;
+                    return (
+                      <div style={{ position: "relative", marginBottom: "12px", borderRadius: "12px", overflow: "hidden", border: "1px solid #ede7dd", background: "#fdfbf7" }}>
+                        <img
+                          src={cardImgs[0]}
+                          alt={opp.title}
+                          style={{ width: "100%", height: "150px", objectFit: "cover", display: "block" }}
+                          onError={(e) => { e.currentTarget.parentElement.style.display = "none"; }}
+                        />
+                        {cardImgs.length > 1 && (
+                          <span style={{ position: "absolute", bottom: "8px", right: "8px", background: "rgba(17, 24, 39, 0.78)", color: "#ffffff", padding: "3px 9px", borderRadius: "999px", fontSize: "11px", fontWeight: 700 }}>
+                            📸 {cardImgs.length} photos
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })()}
                   <h3 className="opp-card-title">
                     {opp.title}
                   </h3>
@@ -1280,6 +1308,124 @@ export default function Opportunities({ search: navbarSearch = "" }) {
                   </div>
                 </div>
 
+                {/* Section 6: Event Posters & Images (Multiple) */}
+                <div className="opp-form-section">
+                  <div className="opp-form-section-title">
+                    <span>🖼️</span> Posters, Flyers &amp; Event Images (Multiple)
+                  </div>
+
+                  <div style={{ background: "#fdfbf7", border: "1px solid #ede7dd", borderRadius: "14px", padding: "14px" }}>
+                    <label
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        padding: "16px 12px",
+                        border: "2px dashed #d6cfc2",
+                        borderRadius: "12px",
+                        background: "#ffffff",
+                        cursor: "pointer",
+                        textAlign: "center",
+                        marginBottom: "10px",
+                      }}
+                    >
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        style={{ display: "none" }}
+                        onChange={async (e) => {
+                          const files = Array.from(e.target.files || []);
+                          if (files.length === 0) return;
+                          const readAsDataUrl = (file) =>
+                            new Promise((resolve, reject) => {
+                              const r = new FileReader();
+                              r.onload = (ev) => resolve(ev.target.result);
+                              r.onerror = reject;
+                              r.readAsDataURL(file);
+                            });
+                          const dataUrls = await Promise.all(files.map(readAsDataUrl));
+                          setFormData((prev) => {
+                            const next = Array.from(new Set([...(prev.images || []), ...dataUrls]));
+                            return { ...prev, images: next, bannerImage: next[0] || "" };
+                          });
+                          e.target.value = "";
+                        }}
+                      />
+                      <span style={{ fontSize: "22px", marginBottom: "4px" }}>📸</span>
+                      <span style={{ fontSize: "13px", fontWeight: 700, color: "#111827" }}>
+                        Click to upload one or multiple event images
+                      </span>
+                      <small style={{ fontSize: "11px", color: "#6b7280", marginTop: "2px" }}>
+                        Supports PNG, JPG, JPEG, WEBP, GIF • Multi-select enabled
+                      </small>
+                    </label>
+
+                    <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                      <input
+                        type="url"
+                        className="opp-form-input"
+                        style={{ flex: 1 }}
+                        placeholder="Or paste an image URL and click Add..."
+                        value={oppImgUrlInput}
+                        onChange={(e) => setOppImgUrlInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            const trimmed = oppImgUrlInput.trim();
+                            if (!trimmed) return;
+                            setFormData((prev) => {
+                              const next = Array.from(new Set([...(prev.images || []), trimmed]));
+                              return { ...prev, images: next, bannerImage: next[0] || "" };
+                            });
+                            setOppImgUrlInput("");
+                          }
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className="opp-primary-btn"
+                        style={{ padding: "10px 14px", fontSize: "12.5px" }}
+                        onClick={() => {
+                          const trimmed = oppImgUrlInput.trim();
+                          if (!trimmed) return;
+                          setFormData((prev) => {
+                            const next = Array.from(new Set([...(prev.images || []), trimmed]));
+                            return { ...prev, images: next, bannerImage: next[0] || "" };
+                          });
+                          setOppImgUrlInput("");
+                        }}
+                      >
+                        + Add
+                      </button>
+                    </div>
+
+                    {(formData.images || []).length > 0 && (
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(110px, 1fr))", gap: "10px", marginTop: "12px" }}>
+                        {formData.images.map((imgSrc, idx) => (
+                          <div key={idx} style={{ position: "relative", borderRadius: "10px", overflow: "hidden", border: "1px solid #ede7dd", background: "#ffffff" }}>
+                            <img src={imgSrc} alt={`Poster ${idx + 1}`} style={{ width: "100%", height: "80px", objectFit: "cover", display: "block" }} />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setFormData((prev) => {
+                                  const next = (prev.images || []).filter((_, i) => i !== idx);
+                                  return { ...prev, images: next, bannerImage: next[0] || "" };
+                                });
+                              }}
+                              style={{ position: "absolute", top: "4px", right: "4px", width: "22px", height: "22px", borderRadius: "50%", background: "rgba(220, 38, 38, 0.9)", color: "#ffffff", border: "none", fontSize: "11px", fontWeight: 700, cursor: "pointer" }}
+                              title="Remove image"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
                 <div className="opp-modal-footer">
                   <button
                     type="button"
@@ -1392,7 +1538,32 @@ export default function Opportunities({ search: navbarSearch = "" }) {
                 </p>
               </div>
 
-              {/* Tracks */}
+              {/* Event Posters / Images Gallery */}
+              {(() => {
+                const detailImgs = Array.isArray(detailsOpp.images) && detailsOpp.images.length > 0
+                  ? detailsOpp.images.filter(Boolean)
+                  : (detailsOpp.bannerImage ? [detailsOpp.bannerImage] : []);
+                if (detailImgs.length === 0) return null;
+                return (
+                  <div style={{ marginBottom: 20 }}>
+                    <h4 style={{ margin: "0 0 10px 0", color: "#ea580c", fontSize: 13, textTransform: "uppercase" }}>
+                      🖼️ Event Posters &amp; Images ({detailImgs.length})
+                    </h4>
+                    <div style={{ display: "grid", gridTemplateColumns: detailImgs.length > 1 ? "repeat(auto-fit, minmax(220px, 1fr))" : "1fr", gap: 12 }}>
+                      {detailImgs.map((imgSrc, idx) => (
+                        <img
+                          key={idx}
+                          src={imgSrc}
+                          alt={`Opportunity Poster ${idx + 1}`}
+                          style={{ width: "100%", maxHeight: detailImgs.length > 1 ? 220 : 340, objectFit: "contain", borderRadius: 12, border: "1px solid #ede7dd", background: "#fdfbf7" }}
+                          onError={(e) => { e.currentTarget.style.display = "none"; }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
               {/* Tracks */}
               {(() => {
                 const trackList = Array.isArray(detailsOpp.tracks)
@@ -1401,7 +1572,7 @@ export default function Opportunities({ search: navbarSearch = "" }) {
                 if (trackList.length === 0) return null;
                 return (
                   <div style={{ marginBottom: 20 }}>
-                    <h4 style={{ margin: "0 0 10px 0", color: "#818cf8", fontSize: 13, textTransform: "uppercase" }}>
+                    <h4 style={{ margin: "0 0 10px 0", color: "#4f46e5", fontSize: 13, textTransform: "uppercase" }}>
                       ⚡ Hackathon Tracks & Problem Statements
                     </h4>
                     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -1409,12 +1580,12 @@ export default function Opportunities({ search: navbarSearch = "" }) {
                         <div
                           key={i}
                           style={{
-                            background: "rgba(99, 102, 241, 0.12)",
-                            border: "1px solid rgba(99, 102, 241, 0.25)",
+                            background: "#eef2ff",
+                            border: "1px solid #c7d2fe",
                             borderRadius: 10,
                             padding: "10px 14px",
                             fontSize: 13.5,
-                            color: "#e0e7ff",
+                            color: "#3730a3",
                           }}
                         >
                           {track}

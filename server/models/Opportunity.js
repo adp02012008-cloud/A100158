@@ -112,6 +112,10 @@ const opportunitySchema = new mongoose.Schema(
       default: "",
       trim: true,
     },
+    images: {
+      type: [String],
+      default: [],
+    },
     status: {
       type: String,
       default: "Open",

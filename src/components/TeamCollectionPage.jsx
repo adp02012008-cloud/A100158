@@ -650,40 +650,72 @@ function ImageCropperModal({ imageSrc, onCropComplete, onClose }) {
   );
 }
 
-function ImageOrUrlInput({ field, value, onChange, readOnly }) {
+function ImageOrUrlInput({ field, value, images = [], onChange, onImagesChange, allowMultiple = false, readOnly }) {
   const [mode, setMode] = useState(value && !value.startsWith("data:") ? "url" : "upload");
   const [uploading, setUploading] = useState(false);
-  const [cropperOpen, setCropperOpen] = useState(false);
+  const [cropIndex, setCropIndex] = useState(null);
+  const [urlDraft, setUrlDraft] = useState("");
 
-  const handleFileChange = (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
+  const currentImages = useMemo(() => {
+    if (!allowMultiple) return value ? [value] : [];
+    const list = Array.isArray(images) ? images.filter(Boolean) : [];
+    if (list.length === 0 && value) return [value];
+    return list;
+  }, [allowMultiple, images, value]);
+
+  const commitImages = (nextList) => {
+    const cleaned = Array.from(new Set((nextList || []).filter(Boolean)));
+    if (allowMultiple && onImagesChange) {
+      onImagesChange(cleaned);
+    }
+    onChange(cleaned[0] || "");
+  };
+
+  const readFileAsDataUrl = (file) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => resolve(ev.target.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+
+  const handleFileChange = async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
 
     setUploading(true);
-
-    if (file.type.startsWith("image/")) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        onChange(event.target.result);
-        setUploading(false);
-        // Automatically prompt cropper modal on file select
-        setCropperOpen(true);
-      };
-      reader.readAsDataURL(file);
-    } else {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        onChange(event.target.result);
-        setUploading(false);
-      };
-      reader.readAsDataURL(file);
+    try {
+      const results = await Promise.all(files.map(readFileAsDataUrl));
+      if (allowMultiple) {
+        const nextList = [...currentImages, ...results];
+        commitImages(nextList);
+        if (results.length === 1 && files[0]?.type?.startsWith("image/")) {
+          setCropIndex(nextList.length - 1);
+        }
+      } else {
+        onChange(results[0] || "");
+        if (files[0]?.type?.startsWith("image/")) {
+          setCropIndex(0);
+        }
+      }
+    } finally {
+      setUploading(false);
+      e.target.value = "";
     }
   };
 
-  const isDataUrl = value && value.startsWith("data:");
-  const isImage = isDataUrl
-    ? value.startsWith("data:image/")
-    : value && String(value).match(/\.(png|jpg|jpeg|gif|webp)|uc\?export=view/i);
+  const handleAddUrl = () => {
+    const trimmed = urlDraft.trim();
+    if (!trimmed) return;
+    commitImages([...currentImages, trimmed]);
+    setUrlDraft("");
+  };
+
+  const isImgItem = (item) => {
+    if (!item) return false;
+    if (item.startsWith("data:")) return item.startsWith("data:image/");
+    return Boolean(String(item).match(/\.(png|jpg|jpeg|gif|webp)|uc\?export=view/i));
+  };
 
   return (
     <div style={{ background: "#fdfbf7", border: "1px solid #ede7dd", borderRadius: "14px", padding: "14px", marginTop: "4px" }}>
@@ -704,7 +736,7 @@ function ImageOrUrlInput({ field, value, onChange, readOnly }) {
             transition: "all 0.2s ease",
           }}
         >
-          📁 Upload Photo / File
+          📁 {allowMultiple ? "Upload Photos / Files" : "Upload Photo / File"}
         </button>
         <button
           type="button"
@@ -746,18 +778,73 @@ function ImageOrUrlInput({ field, value, onChange, readOnly }) {
             <input
               type="file"
               accept="image/*,.pdf"
+              multiple={allowMultiple}
               disabled={readOnly}
               onChange={handleFileChange}
               style={{ display: "none" }}
             />
             <span style={{ fontSize: "26px", marginBottom: "6px" }}>📸</span>
             <span style={{ fontSize: "13px", fontWeight: "700", color: "#111827" }}>
-              {uploading ? "Converting photo to URL…" : "Click to select a photo / file from your device"}
+              {uploading
+                ? "Processing selected files…"
+                : allowMultiple
+                ? "Click to select one or multiple photos / files"
+                : "Click to select a photo / file from your device"}
             </span>
             <small style={{ fontSize: "11px", color: "#6b7280", marginTop: "4px" }}>
-              Supports PNG, JPG, JPEG, WEBP, GIF, PDF
+              Supports PNG, JPG, JPEG, WEBP, GIF, PDF {allowMultiple ? "• Multi-select enabled" : ""}
             </small>
           </label>
+        </div>
+      ) : allowMultiple ? (
+        <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+          <input
+            type="url"
+            value={urlDraft}
+            placeholder={field.placeholder || "https://... (paste image URL and click Add)"}
+            readOnly={readOnly}
+            onChange={(e) => {
+              setUrlDraft(e.target.value);
+              if (currentImages.length === 0) {
+                onChange(e.target.value);
+              }
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                handleAddUrl();
+              }
+            }}
+            style={{
+              flex: 1,
+              padding: "10px 14px",
+              background: "#ffffff",
+              border: "1px solid #ede7dd",
+              borderRadius: "10px",
+              color: "#111827",
+              fontSize: "13px",
+              outline: "none",
+            }}
+          />
+          {!readOnly && (
+            <button
+              type="button"
+              onClick={handleAddUrl}
+              style={{
+                padding: "10px 14px",
+                borderRadius: "10px",
+                background: "#ea580c",
+                color: "#ffffff",
+                border: "none",
+                fontWeight: "700",
+                fontSize: "12.5px",
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              + Add
+            </button>
+          )}
         </div>
       ) : (
         <input
@@ -780,56 +867,82 @@ function ImageOrUrlInput({ field, value, onChange, readOnly }) {
         />
       )}
 
-      {value && (
-        <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", gap: "12px" }}>
-          {isImage ? (
-            <img
-              src={fixDriveImageUrl(value)}
-              alt="Preview"
-              style={{ width: "54px", height: "54px", borderRadius: "10px", objectFit: "cover", border: "1px solid rgba(255,255,255,0.2)" }}
-            />
-          ) : (
-            <div style={{ width: "44px", height: "44px", borderRadius: "10px", background: "rgba(59, 130, 246, 0.2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px" }}>
-              📄
-            </div>
-          )}
-          <div style={{ flex: 1, overflow: "hidden" }}>
-            <span style={{ fontSize: "12px", fontWeight: "700", color: "#15803d", display: "block" }}>
-              ✓ Photo/File URL Attached
-            </span>
-            <small style={{ fontSize: "11px", color: "#6b7280", display: "block", textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
-              {value.length > 45 ? value.substring(0, 45) + "…" : value}
-            </small>
+      {currentImages.length > 0 && (
+        <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px solid #ede7dd", display: "flex", flexDirection: "column", gap: "8px" }}>
+          <div style={{ fontSize: "12px", fontWeight: "700", color: "#15803d" }}>
+            ✓ {currentImages.length} {currentImages.length === 1 ? "attachment" : "attachments"} ready
           </div>
-          {!readOnly && isImage && (
-            <button
-              type="button"
-              onClick={() => setCropperOpen(true)}
-              style={{ background: "#eef2ff", border: "1px solid #c7d2fe", color: "#4338ca", fontSize: "11px", fontWeight: "700", padding: "4px 10px", borderRadius: "8px", cursor: "pointer" }}
+          {currentImages.map((item, idx) => (
+            <div
+              key={`${idx}-${item.slice(0, 24)}`}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+                background: "#ffffff",
+                border: "1px solid #ede7dd",
+                borderRadius: "10px",
+                padding: "8px 10px",
+              }}
             >
-              ✂️ Crop
-            </button>
-          )}
-          {!readOnly && (
-            <button
-              type="button"
-              onClick={() => onChange("")}
-              style={{ background: "#fef2f2", border: "1px solid #fecaca", color: "#dc2626", fontSize: "11px", fontWeight: "700", padding: "4px 10px", borderRadius: "8px", cursor: "pointer" }}
-            >
-              Remove
-            </button>
-          )}
+              {isImgItem(item) ? (
+                <img
+                  src={fixDriveImageUrl(item)}
+                  alt={`Attachment ${idx + 1}`}
+                  style={{ width: "48px", height: "48px", borderRadius: "8px", objectFit: "cover", border: "1px solid #ede7dd" }}
+                />
+              ) : (
+                <div style={{ width: "44px", height: "44px", borderRadius: "8px", background: "#eff6ff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px" }}>
+                  📄
+                </div>
+              )}
+              <div style={{ flex: 1, overflow: "hidden" }}>
+                <span style={{ fontSize: "12px", fontWeight: "700", color: "#111827", display: "block" }}>
+                  {idx === 0 && allowMultiple ? "Cover Image" : `Item ${idx + 1}`}
+                </span>
+                <small style={{ fontSize: "11px", color: "#6b7280", display: "block", textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
+                  {item.length > 45 ? item.substring(0, 45) + "…" : item}
+                </small>
+              </div>
+              {!readOnly && isImgItem(item) && (
+                <button
+                  type="button"
+                  onClick={() => setCropIndex(idx)}
+                  style={{ background: "#eef2ff", border: "1px solid #c7d2fe", color: "#4338ca", fontSize: "11px", fontWeight: "700", padding: "4px 10px", borderRadius: "8px", cursor: "pointer" }}
+                >
+                  ✂️ Crop
+                </button>
+              )}
+              {!readOnly && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = currentImages.filter((_, i) => i !== idx);
+                    commitImages(next);
+                  }}
+                  style={{ background: "#fef2f2", border: "1px solid #fecaca", color: "#dc2626", fontSize: "11px", fontWeight: "700", padding: "4px 10px", borderRadius: "8px", cursor: "pointer" }}
+                >
+                  Remove
+                </button>
+              )}
+            </div>
+          ))}
         </div>
       )}
 
-      {cropperOpen && value && (
+      {cropIndex !== null && currentImages[cropIndex] && (
         <ImageCropperModal
-          imageSrc={fixDriveImageUrl(value)}
+          imageSrc={fixDriveImageUrl(currentImages[cropIndex])}
           onCropComplete={(croppedUrl) => {
-            onChange(croppedUrl);
-            setCropperOpen(false);
+            if (allowMultiple) {
+              const next = currentImages.map((img, i) => (i === cropIndex ? croppedUrl : img));
+              commitImages(next);
+            } else {
+              onChange(croppedUrl);
+            }
+            setCropIndex(null);
           }}
-          onClose={() => setCropperOpen(false)}
+          onClose={() => setCropIndex(null)}
         />
       )}
     </div>
@@ -853,9 +966,15 @@ function createRecordId(prefix) {
   return `${prefix}-${Date.now()}-${random}`;
 }
 
+function getRecordImages(record, imageField) {
+  const fromArray = Array.isArray(record?.images) ? record.images.filter(Boolean) : [];
+  const primary = imageField ? getRecordValue(record, imageField) : "";
+  return Array.from(new Set([...(fromArray.length > 0 ? fromArray : []), ...(primary ? [primary] : [])].filter(Boolean)));
+}
+
 function buildInitialForm(config, auth) {
   const enrol = auth?.ownedEnrolment || auth?.enrolmentNumber || auth?.user?.enrolmentNumber || "";
-  return config.fields.reduce((result, field) => {
+  const initial = config.fields.reduce((result, field) => {
     if (field.prefill === "ownedEnrolment") {
       result[field.name] = enrol;
     } else {
@@ -863,13 +982,17 @@ function buildInitialForm(config, auth) {
     }
     return result;
   }, {});
+  initial.images = [];
+  return initial;
 }
 
 function buildEditForm(config, record) {
-  return config.fields.reduce((result, field) => {
+  const edited = config.fields.reduce((result, field) => {
     result[field.name] = getRecordValue(record, field.name);
     return result;
   }, {});
+  edited.images = getRecordImages(record, config.imageField);
+  return edited;
 }
 
 function normalizeEmail(value = "") {
@@ -1084,7 +1207,7 @@ export default function TeamCollectionPage({ config, search = "" }) {
     const submittedFields = Object.fromEntries(
       Object.entries(form).map(([key, value]) => [
         key,
-        String(value || "").trim(),
+        Array.isArray(value) ? value.filter(Boolean) : String(value || "").trim(),
       ])
     );
 
@@ -1294,7 +1417,8 @@ export default function TeamCollectionPage({ config, search = "" }) {
               getRecordValue(record, config.idField) ||
               getRecordValue(record, "_id") ||
               record._id;
-            const imageUrl = fixDriveImageUrl(getRecordValue(record, config.imageField));
+            const recordImages = getRecordImages(record, config.imageField);
+            const imageUrl = fixDriveImageUrl(recordImages[0] || getRecordValue(record, config.imageField));
             const canManage = canManageRecord(record);
             const title = getRecordValue(record, config.titleField) || getRecordValue(record, "TITLE") || getRecordValue(record, "CAPTION") || "Untitled record";
             const subtitle = getRecordValue(record, config.subtitleField) || getRecordValue(record, "ISSUER") || getRecordValue(record, "ORGANIZER") || getRecordValue(record, "PROJECT") || getRecordValue(record, "COMPANY") || getRecordValue(record, "EVENT_ID");
@@ -1345,6 +1469,24 @@ export default function TeamCollectionPage({ config, search = "" }) {
                     >
                       {config.icon}
                     </div>
+                    {recordImages.length > 1 && (
+                      <span
+                        style={{
+                          position: "absolute",
+                          bottom: "10px",
+                          right: "10px",
+                          background: "rgba(17, 24, 39, 0.78)",
+                          color: "#ffffff",
+                          padding: "3px 9px",
+                          borderRadius: "999px",
+                          fontSize: "11px",
+                          fontWeight: "700",
+                          backdropFilter: "blur(6px)",
+                        }}
+                      >
+                        📸 {recordImages.length} photos
+                      </span>
+                    )}
                   </button>
                 )}
 
@@ -1532,7 +1674,10 @@ export default function TeamCollectionPage({ config, search = "" }) {
                       <ImageOrUrlInput
                         field={field}
                         value={form[field.name] || ""}
+                        images={form.images || []}
+                        allowMultiple={field.name === config.imageField}
                         onChange={(newVal) => setField(field.name, newVal)}
+                        onImagesChange={(nextImgs) => setField("images", nextImgs)}
                         readOnly={memberReadOnly}
                       />
                     ) : field.type === "textarea" ? (
@@ -1601,9 +1746,9 @@ export default function TeamCollectionPage({ config, search = "" }) {
                     borderRadius: "12px",
                     fontSize: "14px",
                     fontWeight: "700",
-                    background: "rgba(255,255,255,0.08)",
-                    border: "1px solid rgba(255,255,255,0.15)",
-                    color: "#cbd5e1",
+                    background: "#f7f3ea",
+                    border: "1px solid #ede7dd",
+                    color: "#374151",
                     cursor: "pointer",
                   }}
                   disabled={saving}
@@ -1685,28 +1830,46 @@ export default function TeamCollectionPage({ config, search = "" }) {
               ✕
             </button>
 
-            {config.imageField &&
-              getRecordValue(selected, config.imageField) &&
-              (String(getRecordValue(selected, config.imageField)).startsWith("data:image/") ||
-               String(getRecordValue(selected, config.imageField)).match(/\.(png|jpg|jpeg|gif|webp)|uc\?export=view/i)) && (
-                <img
-                  className="team-detail-image"
-                  src={fixDriveImageUrl(getRecordValue(selected, config.imageField))}
-                  alt=""
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
+            {(() => {
+              const detailImgs = config.imageField
+                ? getRecordImages(selected, config.imageField).filter(
+                    (img) =>
+                      String(img).startsWith("data:image/") ||
+                      String(img).match(/\.(png|jpg|jpeg|gif|webp)|uc\?export=view/i)
+                  )
+                : [];
+              if (detailImgs.length === 0) return null;
+              return (
+                <div
                   style={{
-                    borderRadius: "16px",
+                    display: "grid",
+                    gridTemplateColumns: detailImgs.length > 1 ? "repeat(auto-fit, minmax(220px, 1fr))" : "1fr",
+                    gap: "12px",
                     marginBottom: "20px",
-                    maxHeight: "380px",
-                    objectFit: "contain",
-                    background: "#f7f3ea",
-                    width: "100%",
-                    border: "1px solid #ede7dd",
                   }}
-                />
-              )}
+                >
+                  {detailImgs.map((imgSrc, idx) => (
+                    <img
+                      key={idx}
+                      className="team-detail-image"
+                      src={fixDriveImageUrl(imgSrc)}
+                      alt={`Attachment ${idx + 1}`}
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                      style={{
+                        borderRadius: "16px",
+                        maxHeight: detailImgs.length > 1 ? "240px" : "380px",
+                        objectFit: "contain",
+                        background: "#f7f3ea",
+                        width: "100%",
+                        border: "1px solid #ede7dd",
+                      }}
+                    />
+                  ))}
+                </div>
+              );
+            })()}
 
             <div style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "24px", paddingRight: "44px" }}>
               <div style={{ width: "50px", height: "50px", borderRadius: "16px", background: "rgba(167, 139, 250, 0.18)", border: "1px solid rgba(167, 139, 250, 0.35)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "26px", flexShrink: 0 }}>

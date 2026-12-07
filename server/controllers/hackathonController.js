@@ -31,7 +31,8 @@ export async function createHackathon(req, res) {
       demo: (b.demo || b.DEMO || "").trim(),
       ppt: (b.ppt || b.PPT || "").trim(),
       driveFolder: (b.driveFolder || b.DRIVE_FOLDER || "").trim(),
-      coverImage: (b.coverImage || b.COVER_IMAGE || "").trim(),
+      coverImage: (b.coverImage || b.COVER_IMAGE || (Array.isArray(b.images) ? b.images[0] : "") || "").trim(),
+      images: Array.isArray(b.images) ? b.images.filter(Boolean) : (Array.isArray(b.IMAGES) ? b.IMAGES.filter(Boolean) : (b.coverImage || b.COVER_IMAGE ? [(b.coverImage || b.COVER_IMAGE).trim()] : [])),
       createdBy: req.user._id,
     });
     return res.status(201).json({ success: true, hackathon });
@@ -87,7 +88,13 @@ export async function updateHackathon(req, res) {
     if (b.demo || b.DEMO !== undefined) hackathon.demo = (b.demo || b.DEMO || "").trim();
     if (b.ppt || b.PPT !== undefined) hackathon.ppt = (b.ppt || b.PPT || "").trim();
     if (b.driveFolder || b.DRIVE_FOLDER !== undefined) hackathon.driveFolder = (b.driveFolder || b.DRIVE_FOLDER || "").trim();
-    if (b.coverImage || b.COVER_IMAGE !== undefined) hackathon.coverImage = (b.coverImage || b.COVER_IMAGE || "").trim();
+    if (Array.isArray(b.images || b.IMAGES)) {
+      const imgs = (b.images || b.IMAGES).filter(Boolean);
+      hackathon.images = imgs;
+      hackathon.coverImage = (b.coverImage || b.COVER_IMAGE || imgs[0] || "").trim();
+    } else if (b.coverImage || b.COVER_IMAGE !== undefined) {
+      hackathon.coverImage = (b.coverImage || b.COVER_IMAGE || "").trim();
+    }
 
     await hackathon.save();
     return res.json({ success: true, hackathon });

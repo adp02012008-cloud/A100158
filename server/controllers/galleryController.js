@@ -14,7 +14,8 @@ export async function createGalleryItem(req, res) {
     const b = req.body || {};
     const photoId = b.photoId || b.PHOTO_ID || `IMG-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
     const caption = b.caption || b.CAPTION || b.title || b.TITLE || b.description || b.DESCRIPTION || "Gallery Item";
-    const imageUrl = b.imageUrl || b.IMAGE_URL || b.COVER_IMAGE || b.coverImage || b.fileUrl || b.FILE_URL || b.url || b.URL || "https://drive.google.com";
+    const images = Array.isArray(b.images) ? b.images.filter(Boolean) : (Array.isArray(b.IMAGES) ? b.IMAGES.filter(Boolean) : []);
+    const imageUrl = b.imageUrl || b.IMAGE_URL || b.COVER_IMAGE || b.coverImage || b.fileUrl || b.FILE_URL || b.url || b.URL || images[0] || "https://drive.google.com";
     const date = b.date || b.DATE || new Date().toISOString().split("T")[0];
 
     const item = await GalleryItem.create({
@@ -22,6 +23,7 @@ export async function createGalleryItem(req, res) {
       photoId,
       caption,
       imageUrl,
+      images: images.length > 0 ? images : (imageUrl ? [imageUrl] : []),
       date,
       uploadedBy: req.user._id,
       createdBy: req.user._id,
@@ -65,7 +67,11 @@ export async function updateGalleryItem(req, res) {
     if (b.caption || b.CAPTION || b.title || b.TITLE) {
       item.caption = b.caption || b.CAPTION || b.title || b.TITLE;
     }
-    if (b.imageUrl || b.IMAGE_URL || b.COVER_IMAGE || b.coverImage) {
+    if (Array.isArray(b.images || b.IMAGES)) {
+      const imgs = (b.images || b.IMAGES).filter(Boolean);
+      item.images = imgs;
+      item.imageUrl = b.imageUrl || b.IMAGE_URL || b.COVER_IMAGE || b.coverImage || imgs[0] || item.imageUrl;
+    } else if (b.imageUrl || b.IMAGE_URL || b.COVER_IMAGE || b.coverImage) {
       item.imageUrl = b.imageUrl || b.IMAGE_URL || b.COVER_IMAGE || b.coverImage;
     }
     if (b.date || b.DATE) {
