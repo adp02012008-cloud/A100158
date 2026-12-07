@@ -7,11 +7,21 @@ import UserAvatar from "../components/UserAvatar";
 function processLeaderboardUsers(res) {
   return (res?.users || [])
     .filter((s) => !isSuperAdminEmail(s.email) && !isSuperAdminEmail(s.emailId))
-    .map((s) => ({
-      ...s,
-      Name: (s.Name || s.name || "").trim(),
-      POSITION: (s.POSITION || s.position || "").trim(),
-    }));
+    .map((s) => {
+      const courseDetails = Array.isArray(s.COURSE_DETAILS) ? s.COURSE_DETAILS : [];
+      const courseCount = Number(s.COURSE_COUNT ?? courseDetails.length ?? 0);
+      const levelCount = courseDetails.reduce(
+        (sum, c) => sum + (Array.isArray(c.completedLevels) ? c.completedLevels.length : 1),
+        0
+      );
+      return {
+        ...s,
+        Name: (s.Name || s.name || "").trim(),
+        POSITION: (s.POSITION || s.position || "").trim(),
+        COURSE_COUNT: courseCount,
+        LEVEL_COUNT: levelCount,
+      };
+    });
 }
 
 export default function Leaderboard({ search }) {
@@ -39,7 +49,11 @@ export default function Leaderboard({ search }) {
   );
 
   const sorted = useMemo(() =>
-    [...filtered].sort((a, b) => (a.Name || "").localeCompare(b.Name || "")),
+    [...filtered].sort((a, b) => {
+      if (b.COURSE_COUNT !== a.COURSE_COUNT) return b.COURSE_COUNT - a.COURSE_COUNT;
+      if (b.LEVEL_COUNT !== a.LEVEL_COUNT) return b.LEVEL_COUNT - a.LEVEL_COUNT;
+      return (a.Name || "").localeCompare(b.Name || "");
+    }),
     [filtered]
   );
 
@@ -71,7 +85,7 @@ export default function Leaderboard({ search }) {
         <div>
           <h1 className="leader-title">Leaderboard</h1>
           <p className="leader-subtitle">
-            Team members ranked alphabetically
+            Top performers by completed courses
           </p>
         </div>
       </div>
@@ -79,7 +93,7 @@ export default function Leaderboard({ search }) {
       {loading ? (
         <UnifiedLoader
           title="Loading Leaderboard Rankings…"
-          subtitle="Fetching team member data"
+          subtitle="Calculating completed courses performance data"
           minHeight="320px"
         />
       ) : (
@@ -105,6 +119,10 @@ export default function Leaderboard({ search }) {
                   <h2>{s.Name}</h2>
                   {s.POSITION && <p className="top-position">{s.POSITION}</p>}
                   <div className="rank-change-chip">{getMovement(s.Name)} positions</div>
+                  <div className="top-points-box">
+                    <div><span>Courses</span><strong>{s.COURSE_COUNT}</strong></div>
+                    <div><span>Levels</span><strong>{s.LEVEL_COUNT}</strong></div>
+                  </div>
                 </div>
               ))}
             </div>
@@ -128,6 +146,10 @@ export default function Leaderboard({ search }) {
                       {s.POSITION && <p>{s.POSITION}</p>}
                       <div className="rank-change-text">{getMovement(s.Name)} positions</div>
                     </div>
+                  </div>
+                  <div className="leader-row-right">
+                    <div className="leader-pill"><span>Courses</span><b>{s.COURSE_COUNT}</b></div>
+                    <div className="leader-pill"><span>Levels</span><b>{s.LEVEL_COUNT}</b></div>
                   </div>
                 </div>
               ))}
